@@ -1,0 +1,6 @@
+{
+  "name": "EarthMap Live — Global Weather Alerts",
+  "description": "Live global weather alerts, severe storm warnings, wildfires, floods, earthquakes, and exposed population intelligence powered by EarthMap Live.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

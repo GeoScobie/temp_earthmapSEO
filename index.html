@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EarthMap Live — Global Weather Alerts &amp; Live Warnings</title>
+    <meta
+      name="description"
+      content="Live global weather alerts, severe storm warnings, wildfires, floods, earthquakes, and exposed population intelligence powered by EarthMap Live."
+    />
+    <meta property="og:title" content="EarthMap Live — Global Weather Alerts &amp; Live Warnings" />
+    <meta
+      property="og:description"
+      content="Live global weather alerts, severe storm warnings, wildfires, floods, earthquakes, and exposed population intelligence powered by EarthMap Live."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('earthmap-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F4F7FA] text-slate-900 dark:bg-[#070B12] dark:text-slate-100 antialiased selection:bg-sky-500/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

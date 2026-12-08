@@ -1,0 +1,2128 @@
+{
+  "feedIso": "2026-12-07T23:56:19Z",
+  "feedLabel": "7 Dec 2026, 23:56 UTC",
+  "lede": "517 active alerts in 34 countries and 229 subregions.",
+  "stats": [
+    {
+      "hot": false,
+      "value": "517",
+      "num": 517,
+      "label": "active alerts"
+    },
+    {
+      "hot": false,
+      "value": "397",
+      "num": 397,
+      "label": "official warnings"
+    },
+    {
+      "hot": false,
+      "value": "120",
+      "num": 120,
+      "label": "active events"
+    },
+    {
+      "hot": false,
+      "value": "34",
+      "num": 34,
+      "label": "countries"
+    },
+    {
+      "hot": false,
+      "value": "229",
+      "num": 229,
+      "label": "subregions"
+    },
+    {
+      "hot": false,
+      "value": "1,911",
+      "num": 1911,
+      "label": "places in alert areas"
+    },
+    {
+      "hot": true,
+      "value": "83,706,497",
+      "num": 83706497,
+      "label": "est. people exposed"
+    },
+    {
+      "hot": false,
+      "value": "445",
+      "num": 445,
+      "label": "places named in bulletins"
+    }
+  ],
+  "hazards": [
+    {
+      "slug": "winter-cold",
+      "name": "Winter, Snow & Cold",
+      "href": "/weather/alerts/winter-cold/",
+      "alerts": 169,
+      "share": 32.7,
+      "warnings": 168,
+      "activeEvents": 1,
+      "countries": 17,
+      "exposedPopulation": 30218113,
+      "topCountries": [
+        {
+          "name": "Poland",
+          "href": "/weather/pl/winter-cold/",
+          "count": 32
+        },
+        {
+          "name": "Germany",
+          "href": "/weather/de/winter-cold/",
+          "count": 29
+        },
+        {
+          "name": "China",
+          "href": "/weather/cn/winter-cold/",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "slug": "high-wind",
+      "name": "Wind & Gale",
+      "href": "/weather/alerts/high-wind/",
+      "alerts": 65,
+      "share": 12.6,
+      "warnings": 64,
+      "activeEvents": 1,
+      "countries": 13,
+      "exposedPopulation": 6377233,
+      "topCountries": [
+        {
+          "name": "Sweden",
+          "href": "/weather/se/high-wind/",
+          "count": 9
+        },
+        {
+          "name": "China",
+          "href": "/weather/cn/high-wind/",
+          "count": 8
+        },
+        {
+          "name": "Kazakhstan",
+          "href": "/weather/kz/high-wind/",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "slug": "flood",
+      "name": "Flood & Heavy Rain",
+      "href": "/weather/alerts/flood/",
+      "alerts": 33,
+      "share": 6.4,
+      "warnings": 23,
+      "activeEvents": 10,
+      "countries": 6,
+      "exposedPopulation": 1945787,
+      "topCountries": [
+        {
+          "name": "United States",
+          "href": "/weather/us/flood/",
+          "count": 25
+        },
+        {
+          "name": "Saudi Arabia",
+          "href": "/weather/sa/flood/",
+          "count": 3
+        },
+        {
+          "name": "Denmark",
+          "href": "/weather/dk/flood/",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "slug": "severe-storm",
+      "name": "Thunderstorm & Storm",
+      "href": "/weather/alerts/severe-storm/",
+      "alerts": 42,
+      "share": 8.1,
+      "warnings": 41,
+      "activeEvents": 1,
+      "countries": 8,
+      "exposedPopulation": 9465880,
+      "topCountries": [
+        {
+          "name": "Japan",
+          "href": "/weather/jp/severe-storm/",
+          "count": 27
+        },
+        {
+          "name": "Indonesia",
+          "href": "/weather/id/severe-storm/",
+          "count": 8
+        },
+        {
+          "name": "China",
+          "href": "/weather/cn/severe-storm/",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "slug": "tornado",
+      "name": "Tornado",
+      "href": "/weather/alerts/tornado/",
+      "alerts": 0,
+      "share": 0.0,
+      "warnings": 0,
+      "activeEvents": 0,
+      "countries": 0,
+      "exposedPopulation": 0,
+      "topCountries": []
+    },
+    {
+      "slug": "wildfire",
+      "name": "Wildfire & Bushfire",
+      "href": "/weather/alerts/wildfire/",
+      "alerts": 59,
+      "share": 11.4,
+      "warnings": 8,
+      "activeEvents": 51,
+      "countries": 3,
+      "exposedPopulation": 4935482,
+      "topCountries": [
+        {
+          "name": "Australia",
+          "href": "/weather/au/wildfire/",
+          "count": 51
+        },
+        {
+          "name": "India",
+          "href": "/weather/in/wildfire/",
+          "count": 5
+        },
+        {
+          "name": "Colombia",
+          "href": "/weather/co/wildfire/",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "slug": "extreme-heat",
+      "name": "Extreme Heat",
+      "href": "/weather/alerts/extreme-heat/",
+      "alerts": 5,
+      "share": 1.0,
+      "warnings": 3,
+      "activeEvents": 2,
+      "countries": 2,
+      "exposedPopulation": 58203,
+      "topCountries": [
+        {
+          "name": "Australia",
+          "href": "/weather/au/extreme-heat/",
+          "count": 4
+        },
+        {
+          "name": "Denmark",
+          "href": "/weather/dk/extreme-heat/",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "drought",
+      "name": "Drought & Dryness",
+      "href": "/weather/alerts/drought/",
+      "alerts": 8,
+      "share": 1.5,
+      "warnings": 8,
+      "activeEvents": 0,
+      "countries": 2,
+      "exposedPopulation": 617502,
+      "topCountries": [
+        {
+          "name": "Sweden",
+          "href": "/weather/se/drought/",
+          "count": 7
+        },
+        {
+          "name": "Brazil",
+          "href": "/weather/br/drought/",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "coastal-marine",
+      "name": "Coastal & Marine",
+      "href": "/weather/alerts/coastal-marine/",
+      "alerts": 6,
+      "share": 1.2,
+      "warnings": 3,
+      "activeEvents": 3,
+      "countries": 4,
+      "exposedPopulation": 60341,
+      "topCountries": [
+        {
+          "name": "Israel",
+          "href": "/weather/il/coastal-marine/",
+          "count": 3
+        },
+        {
+          "name": "Denmark",
+          "href": "/weather/dk/coastal-marine/",
+          "count": 1
+        },
+        {
+          "name": "Malaysia",
+          "href": "/weather/my/coastal-marine/",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "fog-dust",
+      "name": "Fog & Dust",
+      "href": "/weather/alerts/fog-dust/",
+      "alerts": 57,
+      "share": 11.0,
+      "warnings": 57,
+      "activeEvents": 0,
+      "countries": 10,
+      "exposedPopulation": 22241446,
+      "topCountries": [
+        {
+          "name": "Japan",
+          "href": "/weather/jp/fog-dust/",
+          "count": 25
+        },
+        {
+          "name": "Spain",
+          "href": "/weather/es/fog-dust/",
+          "count": 8
+        },
+        {
+          "name": "Italy",
+          "href": "/weather/it/fog-dust/",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "slug": "tropical-cyclone",
+      "name": "Cyclone & Hurricane",
+      "href": "/weather/alerts/tropical-cyclone/",
+      "alerts": 2,
+      "share": 0.4,
+      "warnings": 0,
+      "activeEvents": 2,
+      "countries": 2,
+      "exposedPopulation": 0,
+      "topCountries": [
+        {
+          "name": "Asia",
+          "href": "",
+          "count": 1
+        },
+        {
+          "name": "Oceania",
+          "href": "",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "earthquake",
+      "name": "Earthquake",
+      "href": "/weather/alerts/earthquake/",
+      "alerts": 37,
+      "share": 7.2,
+      "warnings": 0,
+      "activeEvents": 37,
+      "countries": 7,
+      "exposedPopulation": 1960792,
+      "topCountries": [
+        {
+          "name": "New Zealand",
+          "href": "/weather/nz/earthquake/",
+          "count": 14
+        },
+        {
+          "name": "Japan",
+          "href": "/weather/jp/earthquake/",
+          "count": 11
+        },
+        {
+          "name": "Papua New Guinea",
+          "href": "",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "slug": "volcano",
+      "name": "Volcano",
+      "href": "/weather/alerts/volcano/",
+      "alerts": 0,
+      "share": 0.0,
+      "warnings": 0,
+      "activeEvents": 0,
+      "countries": 0,
+      "exposedPopulation": 0,
+      "topCountries": []
+    },
+    {
+      "slug": "hazard-alert",
+      "name": "Other Hazards",
+      "href": "/weather/alerts/hazard-alert/",
+      "alerts": 34,
+      "share": 6.6,
+      "warnings": 22,
+      "activeEvents": 12,
+      "countries": 6,
+      "exposedPopulation": 7841699,
+      "topCountries": [
+        {
+          "name": "Australia",
+          "href": "/weather/au/hazard-alert/",
+          "count": 12
+        },
+        {
+          "name": "Spain",
+          "href": "/weather/es/hazard-alert/",
+          "count": 11
+        },
+        {
+          "name": "China",
+          "href": "/weather/cn/hazard-alert/",
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "severities": [
+    {
+      "level": "Extreme",
+      "href": "/weather/alerts/severity/extreme/",
+      "alerts": 2,
+      "share": 0.4,
+      "exposedPopulation": 26652,
+      "topTypes": "Wildfire 1, Other 1"
+    },
+    {
+      "level": "Severe",
+      "href": "/weather/alerts/severity/severe/",
+      "alerts": 75,
+      "share": 14.5,
+      "exposedPopulation": 10567827,
+      "topTypes": "Wind 20, Flood 19, Wildfire 11"
+    },
+    {
+      "level": "Moderate",
+      "href": "/weather/alerts/severity/moderate/",
+      "alerts": 271,
+      "share": 52.4,
+      "exposedPopulation": 46084898,
+      "topTypes": "Winter/Cold 105, Storm 40, Wildfire 35"
+    },
+    {
+      "level": "Minor",
+      "href": "/weather/alerts/severity/minor/",
+      "alerts": 169,
+      "share": 32.7,
+      "exposedPopulation": 27979423,
+      "topTypes": "Winter/Cold 54, Fog/Dust 30, Other 23"
+    }
+  ],
+  "boards": [
+    {
+      "title": "Most active alerts",
+      "rows": [
+        {
+          "rank": 1,
+          "country": "Australia",
+          "countryHref": "/weather/au/",
+          "metricValue": 75,
+          "alerts": 75,
+          "warnings": 7,
+          "activeEvents": 68,
+          "extremeSevere": 7,
+          "placesInZone": 82,
+          "exposedPopulation": 5620207,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        },
+        {
+          "rank": 2,
+          "country": "Japan",
+          "countryHref": "/weather/jp/",
+          "metricValue": 64,
+          "alerts": 64,
+          "warnings": 53,
+          "activeEvents": 11,
+          "extremeSevere": 0,
+          "placesInZone": 386,
+          "exposedPopulation": 26174319,
+          "topHazard": "Thunderstorm & Storm",
+          "topHazardHref": "/weather/alerts/severe-storm/"
+        },
+        {
+          "rank": 3,
+          "country": "United States",
+          "countryHref": "/weather/us/",
+          "metricValue": 38,
+          "alerts": 38,
+          "warnings": 29,
+          "activeEvents": 9,
+          "extremeSevere": 19,
+          "placesInZone": 92,
+          "exposedPopulation": 1371175,
+          "topHazard": "Flood & Heavy Rain",
+          "topHazardHref": "/weather/alerts/flood/"
+        },
+        {
+          "rank": 4,
+          "country": "China",
+          "countryHref": "/weather/cn/",
+          "metricValue": 36,
+          "alerts": 36,
+          "warnings": 36,
+          "activeEvents": 0,
+          "extremeSevere": 1,
+          "placesInZone": 79,
+          "exposedPopulation": 22020754,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 5,
+          "country": "Poland",
+          "countryHref": "/weather/pl/",
+          "metricValue": 35,
+          "alerts": 35,
+          "warnings": 35,
+          "activeEvents": 0,
+          "extremeSevere": 3,
+          "placesInZone": 82,
+          "exposedPopulation": 880418,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 6,
+          "country": "Spain",
+          "countryHref": "/weather/es/",
+          "metricValue": 35,
+          "alerts": 35,
+          "warnings": 35,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 108,
+          "exposedPopulation": 5367590,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 7,
+          "country": "Germany",
+          "countryHref": "/weather/de/",
+          "metricValue": 29,
+          "alerts": 29,
+          "warnings": 29,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 169,
+          "exposedPopulation": 2145055,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 8,
+          "country": "Croatia",
+          "countryHref": "/weather/hr/",
+          "metricValue": 22,
+          "alerts": 22,
+          "warnings": 22,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 142,
+          "exposedPopulation": 1128339,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 9,
+          "country": "Kazakhstan",
+          "countryHref": "/weather/kz/",
+          "metricValue": 18,
+          "alerts": 18,
+          "warnings": 18,
+          "activeEvents": 0,
+          "extremeSevere": 7,
+          "placesInZone": 10,
+          "exposedPopulation": 2464554,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 10,
+          "country": "Sweden",
+          "countryHref": "/weather/se/",
+          "metricValue": 17,
+          "alerts": 17,
+          "warnings": 17,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 100,
+          "exposedPopulation": 670210,
+          "topHazard": "Wind & Gale",
+          "topHazardHref": "/weather/alerts/high-wind/"
+        },
+        {
+          "rank": 11,
+          "country": "Canada",
+          "countryHref": "/weather/ca/",
+          "metricValue": 16,
+          "alerts": 16,
+          "warnings": 16,
+          "activeEvents": 0,
+          "extremeSevere": 14,
+          "placesInZone": 52,
+          "exposedPopulation": 80924,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 12,
+          "country": "New Zealand",
+          "countryHref": "/weather/nz/",
+          "metricValue": 14,
+          "alerts": 14,
+          "warnings": 0,
+          "activeEvents": 14,
+          "extremeSevere": 6,
+          "placesInZone": 46,
+          "exposedPopulation": 162951,
+          "topHazard": "Earthquake",
+          "topHazardHref": "/weather/alerts/earthquake/"
+        },
+        {
+          "rank": 13,
+          "country": "Belgium",
+          "countryHref": "/weather/be/",
+          "metricValue": 14,
+          "alerts": 14,
+          "warnings": 14,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 48,
+          "exposedPopulation": 1007541,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 14,
+          "country": "Czechia",
+          "countryHref": "/weather/cz/",
+          "metricValue": 14,
+          "alerts": 14,
+          "warnings": 14,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 105,
+          "exposedPopulation": 1937603,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 15,
+          "country": "India",
+          "countryHref": "/weather/in/",
+          "metricValue": 10,
+          "alerts": 10,
+          "warnings": 10,
+          "activeEvents": 0,
+          "extremeSevere": 6,
+          "placesInZone": 80,
+          "exposedPopulation": 4904609,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        }
+      ]
+    },
+    {
+      "title": "Most extreme & severe alerts",
+      "rows": [
+        {
+          "rank": 1,
+          "country": "United States",
+          "countryHref": "/weather/us/",
+          "metricValue": 19,
+          "alerts": 38,
+          "warnings": 29,
+          "activeEvents": 9,
+          "extremeSevere": 19,
+          "placesInZone": 92,
+          "exposedPopulation": 1371175,
+          "topHazard": "Flood & Heavy Rain",
+          "topHazardHref": "/weather/alerts/flood/"
+        },
+        {
+          "rank": 2,
+          "country": "Canada",
+          "countryHref": "/weather/ca/",
+          "metricValue": 14,
+          "alerts": 16,
+          "warnings": 16,
+          "activeEvents": 0,
+          "extremeSevere": 14,
+          "placesInZone": 52,
+          "exposedPopulation": 80924,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 3,
+          "country": "Australia",
+          "countryHref": "/weather/au/",
+          "metricValue": 7,
+          "alerts": 75,
+          "warnings": 7,
+          "activeEvents": 68,
+          "extremeSevere": 7,
+          "placesInZone": 82,
+          "exposedPopulation": 5620207,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        },
+        {
+          "rank": 4,
+          "country": "Kazakhstan",
+          "countryHref": "/weather/kz/",
+          "metricValue": 7,
+          "alerts": 18,
+          "warnings": 18,
+          "activeEvents": 0,
+          "extremeSevere": 7,
+          "placesInZone": 10,
+          "exposedPopulation": 2464554,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 5,
+          "country": "New Zealand",
+          "countryHref": "/weather/nz/",
+          "metricValue": 6,
+          "alerts": 14,
+          "warnings": 0,
+          "activeEvents": 14,
+          "extremeSevere": 6,
+          "placesInZone": 46,
+          "exposedPopulation": 162951,
+          "topHazard": "Earthquake",
+          "topHazardHref": "/weather/alerts/earthquake/"
+        },
+        {
+          "rank": 6,
+          "country": "India",
+          "countryHref": "/weather/in/",
+          "metricValue": 6,
+          "alerts": 10,
+          "warnings": 10,
+          "activeEvents": 0,
+          "extremeSevere": 6,
+          "placesInZone": 80,
+          "exposedPopulation": 4904609,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        },
+        {
+          "rank": 7,
+          "country": "Saudi Arabia",
+          "countryHref": "/weather/sa/",
+          "metricValue": 5,
+          "alerts": 8,
+          "warnings": 8,
+          "activeEvents": 0,
+          "extremeSevere": 5,
+          "placesInZone": 36,
+          "exposedPopulation": 6234399,
+          "topHazard": "Wind & Gale",
+          "topHazardHref": "/weather/alerts/high-wind/"
+        },
+        {
+          "rank": 8,
+          "country": "Colombia",
+          "countryHref": "/weather/co/",
+          "metricValue": 4,
+          "alerts": 6,
+          "warnings": 6,
+          "activeEvents": 0,
+          "extremeSevere": 4,
+          "placesInZone": 8,
+          "exposedPopulation": 42740,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        },
+        {
+          "rank": 9,
+          "country": "Poland",
+          "countryHref": "/weather/pl/",
+          "metricValue": 3,
+          "alerts": 35,
+          "warnings": 35,
+          "activeEvents": 0,
+          "extremeSevere": 3,
+          "placesInZone": 82,
+          "exposedPopulation": 880418,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 10,
+          "country": "Israel",
+          "countryHref": "/weather/il/",
+          "metricValue": 3,
+          "alerts": 3,
+          "warnings": 0,
+          "activeEvents": 3,
+          "extremeSevere": 3,
+          "placesInZone": 0,
+          "exposedPopulation": 0,
+          "topHazard": "Coastal & Marine",
+          "topHazardHref": "/weather/alerts/coastal-marine/"
+        },
+        {
+          "rank": 11,
+          "country": "China",
+          "countryHref": "/weather/cn/",
+          "metricValue": 1,
+          "alerts": 36,
+          "warnings": 36,
+          "activeEvents": 0,
+          "extremeSevere": 1,
+          "placesInZone": 79,
+          "exposedPopulation": 22020754,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 12,
+          "country": "Oceania",
+          "countryHref": "",
+          "metricValue": 1,
+          "alerts": 5,
+          "warnings": 0,
+          "activeEvents": 5,
+          "extremeSevere": 1,
+          "placesInZone": 16,
+          "exposedPopulation": 0,
+          "topHazard": "Earthquake",
+          "topHazardHref": "/weather/alerts/earthquake/"
+        },
+        {
+          "rank": 13,
+          "country": "Asia",
+          "countryHref": "",
+          "metricValue": 1,
+          "alerts": 3,
+          "warnings": 0,
+          "activeEvents": 3,
+          "extremeSevere": 1,
+          "placesInZone": 16,
+          "exposedPopulation": 199371,
+          "topHazard": "Earthquake",
+          "topHazardHref": "/weather/alerts/earthquake/"
+        }
+      ]
+    },
+    {
+      "title": "Largest exposed population",
+      "rows": [
+        {
+          "rank": 1,
+          "country": "Japan",
+          "countryHref": "/weather/jp/",
+          "metricValue": 26174319,
+          "alerts": 64,
+          "warnings": 53,
+          "activeEvents": 11,
+          "extremeSevere": 0,
+          "placesInZone": 386,
+          "exposedPopulation": 26174319,
+          "topHazard": "Thunderstorm & Storm",
+          "topHazardHref": "/weather/alerts/severe-storm/"
+        },
+        {
+          "rank": 2,
+          "country": "China",
+          "countryHref": "/weather/cn/",
+          "metricValue": 22020754,
+          "alerts": 36,
+          "warnings": 36,
+          "activeEvents": 0,
+          "extremeSevere": 1,
+          "placesInZone": 79,
+          "exposedPopulation": 22020754,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 3,
+          "country": "Saudi Arabia",
+          "countryHref": "/weather/sa/",
+          "metricValue": 6234399,
+          "alerts": 8,
+          "warnings": 8,
+          "activeEvents": 0,
+          "extremeSevere": 5,
+          "placesInZone": 36,
+          "exposedPopulation": 6234399,
+          "topHazard": "Wind & Gale",
+          "topHazardHref": "/weather/alerts/high-wind/"
+        },
+        {
+          "rank": 4,
+          "country": "Australia",
+          "countryHref": "/weather/au/",
+          "metricValue": 5620207,
+          "alerts": 75,
+          "warnings": 7,
+          "activeEvents": 68,
+          "extremeSevere": 7,
+          "placesInZone": 82,
+          "exposedPopulation": 5620207,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        },
+        {
+          "rank": 5,
+          "country": "Spain",
+          "countryHref": "/weather/es/",
+          "metricValue": 5367590,
+          "alerts": 35,
+          "warnings": 35,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 108,
+          "exposedPopulation": 5367590,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 6,
+          "country": "India",
+          "countryHref": "/weather/in/",
+          "metricValue": 4904609,
+          "alerts": 10,
+          "warnings": 10,
+          "activeEvents": 0,
+          "extremeSevere": 6,
+          "placesInZone": 80,
+          "exposedPopulation": 4904609,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        },
+        {
+          "rank": 7,
+          "country": "Kazakhstan",
+          "countryHref": "/weather/kz/",
+          "metricValue": 2464554,
+          "alerts": 18,
+          "warnings": 18,
+          "activeEvents": 0,
+          "extremeSevere": 7,
+          "placesInZone": 10,
+          "exposedPopulation": 2464554,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 8,
+          "country": "Germany",
+          "countryHref": "/weather/de/",
+          "metricValue": 2145055,
+          "alerts": 29,
+          "warnings": 29,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 169,
+          "exposedPopulation": 2145055,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 9,
+          "country": "Czechia",
+          "countryHref": "/weather/cz/",
+          "metricValue": 1937603,
+          "alerts": 14,
+          "warnings": 14,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 105,
+          "exposedPopulation": 1937603,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 10,
+          "country": "United States",
+          "countryHref": "/weather/us/",
+          "metricValue": 1371175,
+          "alerts": 38,
+          "warnings": 29,
+          "activeEvents": 9,
+          "extremeSevere": 19,
+          "placesInZone": 92,
+          "exposedPopulation": 1371175,
+          "topHazard": "Flood & Heavy Rain",
+          "topHazardHref": "/weather/alerts/flood/"
+        },
+        {
+          "rank": 11,
+          "country": "Croatia",
+          "countryHref": "/weather/hr/",
+          "metricValue": 1128339,
+          "alerts": 22,
+          "warnings": 22,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 142,
+          "exposedPopulation": 1128339,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 12,
+          "country": "Belgium",
+          "countryHref": "/weather/be/",
+          "metricValue": 1007541,
+          "alerts": 14,
+          "warnings": 14,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 48,
+          "exposedPopulation": 1007541,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 13,
+          "country": "Poland",
+          "countryHref": "/weather/pl/",
+          "metricValue": 880418,
+          "alerts": 35,
+          "warnings": 35,
+          "activeEvents": 0,
+          "extremeSevere": 3,
+          "placesInZone": 82,
+          "exposedPopulation": 880418,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 14,
+          "country": "Sweden",
+          "countryHref": "/weather/se/",
+          "metricValue": 670210,
+          "alerts": 17,
+          "warnings": 17,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 100,
+          "exposedPopulation": 670210,
+          "topHazard": "Wind & Gale",
+          "topHazardHref": "/weather/alerts/high-wind/"
+        },
+        {
+          "rank": 15,
+          "country": "Italy",
+          "countryHref": "/weather/it/",
+          "metricValue": 393768,
+          "alerts": 9,
+          "warnings": 9,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 40,
+          "exposedPopulation": 393768,
+          "topHazard": "Fog & Dust",
+          "topHazardHref": "/weather/alerts/fog-dust/"
+        }
+      ]
+    },
+    {
+      "title": "Most cities inside alert zones",
+      "rows": [
+        {
+          "rank": 1,
+          "country": "Japan",
+          "countryHref": "/weather/jp/",
+          "metricValue": 386,
+          "alerts": 64,
+          "warnings": 53,
+          "activeEvents": 11,
+          "extremeSevere": 0,
+          "placesInZone": 386,
+          "exposedPopulation": 26174319,
+          "topHazard": "Thunderstorm & Storm",
+          "topHazardHref": "/weather/alerts/severe-storm/"
+        },
+        {
+          "rank": 2,
+          "country": "Germany",
+          "countryHref": "/weather/de/",
+          "metricValue": 169,
+          "alerts": 29,
+          "warnings": 29,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 169,
+          "exposedPopulation": 2145055,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 3,
+          "country": "Croatia",
+          "countryHref": "/weather/hr/",
+          "metricValue": 142,
+          "alerts": 22,
+          "warnings": 22,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 142,
+          "exposedPopulation": 1128339,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 4,
+          "country": "Spain",
+          "countryHref": "/weather/es/",
+          "metricValue": 108,
+          "alerts": 35,
+          "warnings": 35,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 108,
+          "exposedPopulation": 5367590,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 5,
+          "country": "Czechia",
+          "countryHref": "/weather/cz/",
+          "metricValue": 105,
+          "alerts": 14,
+          "warnings": 14,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 105,
+          "exposedPopulation": 1937603,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 6,
+          "country": "Sweden",
+          "countryHref": "/weather/se/",
+          "metricValue": 100,
+          "alerts": 17,
+          "warnings": 17,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 100,
+          "exposedPopulation": 670210,
+          "topHazard": "Wind & Gale",
+          "topHazardHref": "/weather/alerts/high-wind/"
+        },
+        {
+          "rank": 7,
+          "country": "United States",
+          "countryHref": "/weather/us/",
+          "metricValue": 92,
+          "alerts": 38,
+          "warnings": 29,
+          "activeEvents": 9,
+          "extremeSevere": 19,
+          "placesInZone": 92,
+          "exposedPopulation": 1371175,
+          "topHazard": "Flood & Heavy Rain",
+          "topHazardHref": "/weather/alerts/flood/"
+        },
+        {
+          "rank": 8,
+          "country": "Australia",
+          "countryHref": "/weather/au/",
+          "metricValue": 82,
+          "alerts": 75,
+          "warnings": 7,
+          "activeEvents": 68,
+          "extremeSevere": 7,
+          "placesInZone": 82,
+          "exposedPopulation": 5620207,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        },
+        {
+          "rank": 9,
+          "country": "Poland",
+          "countryHref": "/weather/pl/",
+          "metricValue": 82,
+          "alerts": 35,
+          "warnings": 35,
+          "activeEvents": 0,
+          "extremeSevere": 3,
+          "placesInZone": 82,
+          "exposedPopulation": 880418,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 10,
+          "country": "India",
+          "countryHref": "/weather/in/",
+          "metricValue": 80,
+          "alerts": 10,
+          "warnings": 10,
+          "activeEvents": 0,
+          "extremeSevere": 6,
+          "placesInZone": 80,
+          "exposedPopulation": 4904609,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        },
+        {
+          "rank": 11,
+          "country": "China",
+          "countryHref": "/weather/cn/",
+          "metricValue": 79,
+          "alerts": 36,
+          "warnings": 36,
+          "activeEvents": 0,
+          "extremeSevere": 1,
+          "placesInZone": 79,
+          "exposedPopulation": 22020754,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 12,
+          "country": "Norway",
+          "countryHref": "/weather/no/",
+          "metricValue": 67,
+          "alerts": 9,
+          "warnings": 9,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 67,
+          "exposedPopulation": 90252,
+          "topHazard": "Wind & Gale",
+          "topHazardHref": "/weather/alerts/high-wind/"
+        },
+        {
+          "rank": 13,
+          "country": "Indonesia",
+          "countryHref": "/weather/id/",
+          "metricValue": 59,
+          "alerts": 8,
+          "warnings": 8,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 59,
+          "exposedPopulation": 0,
+          "topHazard": "Thunderstorm & Storm",
+          "topHazardHref": "/weather/alerts/severe-storm/"
+        },
+        {
+          "rank": 14,
+          "country": "Canada",
+          "countryHref": "/weather/ca/",
+          "metricValue": 52,
+          "alerts": 16,
+          "warnings": 16,
+          "activeEvents": 0,
+          "extremeSevere": 14,
+          "placesInZone": 52,
+          "exposedPopulation": 80924,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 15,
+          "country": "Belgium",
+          "countryHref": "/weather/be/",
+          "metricValue": 48,
+          "alerts": 14,
+          "warnings": 14,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 48,
+          "exposedPopulation": 1007541,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        }
+      ]
+    },
+    {
+      "title": "Most named places in bulletins",
+      "rows": [
+        {
+          "rank": 1,
+          "country": "United States",
+          "countryHref": "/weather/us/",
+          "metricValue": 90,
+          "alerts": 38,
+          "warnings": 29,
+          "activeEvents": 9,
+          "extremeSevere": 19,
+          "placesInZone": 92,
+          "exposedPopulation": 1371175,
+          "topHazard": "Flood & Heavy Rain",
+          "topHazardHref": "/weather/alerts/flood/"
+        },
+        {
+          "rank": 2,
+          "country": "Australia",
+          "countryHref": "/weather/au/",
+          "metricValue": 48,
+          "alerts": 75,
+          "warnings": 7,
+          "activeEvents": 68,
+          "extremeSevere": 7,
+          "placesInZone": 82,
+          "exposedPopulation": 5620207,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        },
+        {
+          "rank": 3,
+          "country": "Japan",
+          "countryHref": "/weather/jp/",
+          "metricValue": 34,
+          "alerts": 64,
+          "warnings": 53,
+          "activeEvents": 11,
+          "extremeSevere": 0,
+          "placesInZone": 386,
+          "exposedPopulation": 26174319,
+          "topHazard": "Thunderstorm & Storm",
+          "topHazardHref": "/weather/alerts/severe-storm/"
+        },
+        {
+          "rank": 4,
+          "country": "Germany",
+          "countryHref": "/weather/de/",
+          "metricValue": 28,
+          "alerts": 29,
+          "warnings": 29,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 169,
+          "exposedPopulation": 2145055,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 5,
+          "country": "Poland",
+          "countryHref": "/weather/pl/",
+          "metricValue": 25,
+          "alerts": 35,
+          "warnings": 35,
+          "activeEvents": 0,
+          "extremeSevere": 3,
+          "placesInZone": 82,
+          "exposedPopulation": 880418,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 6,
+          "country": "Colombia",
+          "countryHref": "/weather/co/",
+          "metricValue": 23,
+          "alerts": 6,
+          "warnings": 6,
+          "activeEvents": 0,
+          "extremeSevere": 4,
+          "placesInZone": 8,
+          "exposedPopulation": 42740,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        },
+        {
+          "rank": 7,
+          "country": "Croatia",
+          "countryHref": "/weather/hr/",
+          "metricValue": 21,
+          "alerts": 22,
+          "warnings": 22,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 142,
+          "exposedPopulation": 1128339,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 8,
+          "country": "Spain",
+          "countryHref": "/weather/es/",
+          "metricValue": 19,
+          "alerts": 35,
+          "warnings": 35,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 108,
+          "exposedPopulation": 5367590,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 9,
+          "country": "China",
+          "countryHref": "/weather/cn/",
+          "metricValue": 19,
+          "alerts": 36,
+          "warnings": 36,
+          "activeEvents": 0,
+          "extremeSevere": 1,
+          "placesInZone": 79,
+          "exposedPopulation": 22020754,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 10,
+          "country": "Canada",
+          "countryHref": "/weather/ca/",
+          "metricValue": 18,
+          "alerts": 16,
+          "warnings": 16,
+          "activeEvents": 0,
+          "extremeSevere": 14,
+          "placesInZone": 52,
+          "exposedPopulation": 80924,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 11,
+          "country": "Czechia",
+          "countryHref": "/weather/cz/",
+          "metricValue": 14,
+          "alerts": 14,
+          "warnings": 14,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 105,
+          "exposedPopulation": 1937603,
+          "topHazard": "Winter, Snow & Cold",
+          "topHazardHref": "/weather/alerts/winter-cold/"
+        },
+        {
+          "rank": 12,
+          "country": "India",
+          "countryHref": "/weather/in/",
+          "metricValue": 13,
+          "alerts": 10,
+          "warnings": 10,
+          "activeEvents": 0,
+          "extremeSevere": 6,
+          "placesInZone": 80,
+          "exposedPopulation": 4904609,
+          "topHazard": "Wildfire & Bushfire",
+          "topHazardHref": "/weather/alerts/wildfire/"
+        },
+        {
+          "rank": 13,
+          "country": "Sweden",
+          "countryHref": "/weather/se/",
+          "metricValue": 11,
+          "alerts": 17,
+          "warnings": 17,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 100,
+          "exposedPopulation": 670210,
+          "topHazard": "Wind & Gale",
+          "topHazardHref": "/weather/alerts/high-wind/"
+        },
+        {
+          "rank": 14,
+          "country": "Norway",
+          "countryHref": "/weather/no/",
+          "metricValue": 11,
+          "alerts": 9,
+          "warnings": 9,
+          "activeEvents": 0,
+          "extremeSevere": 0,
+          "placesInZone": 67,
+          "exposedPopulation": 90252,
+          "topHazard": "Wind & Gale",
+          "topHazardHref": "/weather/alerts/high-wind/"
+        },
+        {
+          "rank": 15,
+          "country": "New Zealand",
+          "countryHref": "/weather/nz/",
+          "metricValue": 11,
+          "alerts": 14,
+          "warnings": 0,
+          "activeEvents": 14,
+          "extremeSevere": 6,
+          "placesInZone": 46,
+          "exposedPopulation": 162951,
+          "topHazard": "Earthquake",
+          "topHazardHref": "/weather/alerts/earthquake/"
+        }
+      ]
+    }
+  ],
+  "subregionsByAlerts": [
+    {
+      "rank": 1,
+      "subregion": "Canary Islands",
+      "subregionHref": "/weather/es/canary-islands/",
+      "country": "Spain",
+      "countryHref": "/weather/es/",
+      "alerts": 27,
+      "extremeSevere": 0,
+      "placesInZone": 46,
+      "namedPlaces": 14
+    },
+    {
+      "rank": 2,
+      "subregion": "Hokkaido",
+      "subregionHref": "/weather/jp/hokkaido/",
+      "country": "Japan",
+      "countryHref": "/weather/jp/",
+      "alerts": 20,
+      "extremeSevere": 0,
+      "placesInZone": 111,
+      "namedPlaces": 19
+    },
+    {
+      "rank": 3,
+      "subregion": "Victoria",
+      "subregionHref": "/weather/au/victoria/",
+      "country": "Australia",
+      "countryHref": "/weather/au/",
+      "alerts": 18,
+      "extremeSevere": 0,
+      "placesInZone": 46,
+      "namedPlaces": 8
+    },
+    {
+      "rank": 4,
+      "subregion": "New South Wales",
+      "subregionHref": "/weather/au/new-south-wales/",
+      "country": "Australia",
+      "countryHref": "/weather/au/",
+      "alerts": 16,
+      "extremeSevere": 0,
+      "placesInZone": 16,
+      "namedPlaces": 11
+    },
+    {
+      "rank": 5,
+      "subregion": "Saxony",
+      "subregionHref": "/weather/de/saxony/",
+      "country": "Germany",
+      "countryHref": "/weather/de/",
+      "alerts": 14,
+      "extremeSevere": 0,
+      "placesInZone": 91,
+      "namedPlaces": 14
+    },
+    {
+      "rank": 6,
+      "subregion": "Thuringia",
+      "subregionHref": "/weather/de/thuringia/",
+      "country": "Germany",
+      "countryHref": "/weather/de/",
+      "alerts": 14,
+      "extremeSevere": 0,
+      "placesInZone": 77,
+      "namedPlaces": 14
+    },
+    {
+      "rank": 7,
+      "subregion": "Tasmania",
+      "subregionHref": "/weather/au/tasmania/",
+      "country": "Australia",
+      "countryHref": "/weather/au/",
+      "alerts": 13,
+      "extremeSevere": 3,
+      "placesInZone": 6,
+      "namedPlaces": 16
+    },
+    {
+      "rank": 8,
+      "subregion": "Western Australia",
+      "subregionHref": "/weather/au/western-australia/",
+      "country": "Australia",
+      "countryHref": "/weather/au/",
+      "alerts": 13,
+      "extremeSevere": 0,
+      "placesInZone": 11,
+      "namedPlaces": 12
+    },
+    {
+      "rank": 9,
+      "subregion": "Quebec",
+      "subregionHref": "/weather/ca/quebec/",
+      "country": "Canada",
+      "countryHref": "/weather/ca/",
+      "alerts": 11,
+      "extremeSevere": 9,
+      "placesInZone": 48,
+      "namedPlaces": 13
+    },
+    {
+      "rank": 10,
+      "subregion": "Kuyavian-Pomeranian Voivodeship",
+      "subregionHref": "/weather/pl/kuyavian-pomeranian-voivodeship/",
+      "country": "Poland",
+      "countryHref": "/weather/pl/",
+      "alerts": 10,
+      "extremeSevere": 0,
+      "placesInZone": 24,
+      "namedPlaces": 8
+    },
+    {
+      "rank": 11,
+      "subregion": "Pomeranian Voivodeship",
+      "subregionHref": "/weather/pl/pomeranian-voivodeship/",
+      "country": "Poland",
+      "countryHref": "/weather/pl/",
+      "alerts": 10,
+      "extremeSevere": 0,
+      "placesInZone": 24,
+      "namedPlaces": 10
+    },
+    {
+      "rank": 12,
+      "subregion": "Zhejiang",
+      "subregionHref": "/weather/cn/zhejiang/",
+      "country": "China",
+      "countryHref": "/weather/cn/",
+      "alerts": 9,
+      "extremeSevere": 1,
+      "placesInZone": 1,
+      "namedPlaces": 4
+    },
+    {
+      "rank": 13,
+      "subregion": "Atyrau Region",
+      "subregionHref": "/weather/kz/atyrau-region/",
+      "country": "Kazakhstan",
+      "countryHref": "/weather/kz/",
+      "alerts": 8,
+      "extremeSevere": 0,
+      "placesInZone": 1,
+      "namedPlaces": 0
+    },
+    {
+      "rank": 14,
+      "subregion": "North Rhine-Westphalia",
+      "subregionHref": "/weather/dk/north-rhine-westphalia/",
+      "country": "Denmark",
+      "countryHref": "/weather/dk/",
+      "alerts": 8,
+      "extremeSevere": 0,
+      "placesInZone": 1,
+      "namedPlaces": 1
+    },
+    {
+      "rank": 15,
+      "subregion": "Florida",
+      "subregionHref": "/weather/us/florida/",
+      "country": "United States",
+      "countryHref": "/weather/us/",
+      "alerts": 7,
+      "extremeSevere": 3,
+      "placesInZone": 15,
+      "namedPlaces": 19
+    }
+  ],
+  "subregionsByPopulation": [
+    {
+      "rank": 1,
+      "subregion": "Dongcheng District",
+      "subregionHref": "/weather/cn/dongcheng-district/",
+      "country": "China",
+      "countryHref": "/weather/cn/",
+      "exposedPopulation": 18960744,
+      "alerts": 1,
+      "extremeSevere": 0,
+      "placesInZone": 1
+    },
+    {
+      "rank": 2,
+      "subregion": "Victoria",
+      "subregionHref": "/weather/au/victoria/",
+      "country": "Australia",
+      "countryHref": "/weather/au/",
+      "exposedPopulation": 5582596,
+      "alerts": 18,
+      "extremeSevere": 0,
+      "placesInZone": 46
+    },
+    {
+      "rank": 3,
+      "subregion": "Gujarat",
+      "subregionHref": "/weather/in/gujarat/",
+      "country": "India",
+      "countryHref": "/weather/in/",
+      "exposedPopulation": 4790457,
+      "alerts": 1,
+      "extremeSevere": 1,
+      "placesInZone": 8
+    },
+    {
+      "rank": 4,
+      "subregion": "Mecca",
+      "subregionHref": "/weather/sa/mecca/",
+      "country": "Saudi Arabia",
+      "countryHref": "/weather/sa/",
+      "exposedPopulation": 4697000,
+      "alerts": 2,
+      "extremeSevere": 2,
+      "placesInZone": 3
+    },
+    {
+      "rank": 5,
+      "subregion": "Hokkaido",
+      "subregionHref": "/weather/jp/hokkaido/",
+      "country": "Japan",
+      "countryHref": "/weather/jp/",
+      "exposedPopulation": 4693481,
+      "alerts": 20,
+      "extremeSevere": 0,
+      "placesInZone": 111
+    },
+    {
+      "rank": 6,
+      "subregion": "Chiba Prefecture",
+      "subregionHref": "/weather/jp/chiba-prefecture/",
+      "country": "Japan",
+      "countryHref": "/weather/jp/",
+      "exposedPopulation": 3690838,
+      "alerts": 3,
+      "extremeSevere": 0,
+      "placesInZone": 24
+    },
+    {
+      "rank": 7,
+      "subregion": "Community of Madrid",
+      "subregionHref": "/weather/es/community-of-madrid/",
+      "country": "Spain",
+      "countryHref": "/weather/es/",
+      "exposedPopulation": 3668231,
+      "alerts": 1,
+      "extremeSevere": 0,
+      "placesInZone": 8
+    },
+    {
+      "rank": 8,
+      "subregion": "Shizuoka Prefecture",
+      "subregionHref": "/weather/jp/shizuoka-prefecture/",
+      "country": "Japan",
+      "countryHref": "/weather/jp/",
+      "exposedPopulation": 3400711,
+      "alerts": 5,
+      "extremeSevere": 0,
+      "placesInZone": 30
+    },
+    {
+      "rank": 9,
+      "subregion": "Almaty Region",
+      "subregionHref": "/weather/kz/almaty-region/",
+      "country": "Kazakhstan",
+      "countryHref": "/weather/kz/",
+      "exposedPopulation": 2010006,
+      "alerts": 2,
+      "extremeSevere": 0,
+      "placesInZone": 6
+    },
+    {
+      "rank": 10,
+      "subregion": "Miyagi Prefecture",
+      "subregionHref": "/weather/jp/miyagi-prefecture/",
+      "country": "Japan",
+      "countryHref": "/weather/jp/",
+      "exposedPopulation": 1613385,
+      "alerts": 1,
+      "extremeSevere": 0,
+      "placesInZone": 8
+    },
+    {
+      "rank": 11,
+      "subregion": "Aichi Prefecture",
+      "subregionHref": "/weather/jp/aichi-prefecture/",
+      "country": "Japan",
+      "countryHref": "/weather/jp/",
+      "exposedPopulation": 1563840,
+      "alerts": 2,
+      "extremeSevere": 0,
+      "placesInZone": 16
+    },
+    {
+      "rank": 12,
+      "subregion": "Eastern Province",
+      "subregionHref": "/weather/sa/eastern-province/",
+      "country": "Saudi Arabia",
+      "countryHref": "/weather/sa/",
+      "exposedPopulation": 1501257,
+      "alerts": 2,
+      "extremeSevere": 0,
+      "placesInZone": 9
+    },
+    {
+      "rank": 13,
+      "subregion": "Zhejiang",
+      "subregionHref": "/weather/cn/zhejiang/",
+      "country": "China",
+      "countryHref": "/weather/cn/",
+      "exposedPopulation": 1485502,
+      "alerts": 9,
+      "extremeSevere": 1,
+      "placesInZone": 1
+    },
+    {
+      "rank": 14,
+      "subregion": "Nagano Prefecture",
+      "subregionHref": "/weather/jp/nagano-prefecture/",
+      "country": "Japan",
+      "countryHref": "/weather/jp/",
+      "exposedPopulation": 1452356,
+      "alerts": 5,
+      "extremeSevere": 0,
+      "placesInZone": 24
+    },
+    {
+      "rank": 15,
+      "subregion": "Mie Prefecture",
+      "subregionHref": "/weather/jp/mie-prefecture/",
+      "country": "Japan",
+      "countryHref": "/weather/jp/",
+      "exposedPopulation": 1380570,
+      "alerts": 2,
+      "extremeSevere": 0,
+      "placesInZone": 16
+    }
+  ],
+  "citiesInside": [
+    {
+      "rank": 1,
+      "place": "Beijing",
+      "type": "city",
+      "population": 18960744
+    },
+    {
+      "rank": 2,
+      "place": "Melbourne",
+      "type": "city",
+      "population": 5435590
+    },
+    {
+      "rank": 3,
+      "place": "Jeddah",
+      "type": "city",
+      "population": 4697000
+    },
+    {
+      "rank": 4,
+      "place": "Surat",
+      "type": "city",
+      "population": 4591246
+    },
+    {
+      "rank": 5,
+      "place": "Madrid",
+      "type": "city",
+      "population": 3255944
+    },
+    {
+      "rank": 6,
+      "place": "Almaty",
+      "type": "city",
+      "population": 1977011
+    },
+    {
+      "rank": 7,
+      "place": "Sapporo",
+      "type": "city",
+      "population": 1973832
+    },
+    {
+      "rank": 8,
+      "place": "Taizhou",
+      "type": "city",
+      "population": 1485502
+    },
+    {
+      "rank": 9,
+      "place": "Dammam",
+      "type": "city",
+      "population": 1252523
+    },
+    {
+      "rank": 10,
+      "place": "Prague",
+      "type": "city",
+      "population": 1165581
+    }
+  ],
+  "citiesNamed": [
+    {
+      "rank": 1,
+      "place": "Dammam \u201cAd Damma\u201d",
+      "match": "inside alert area",
+      "population": 1252523
+    },
+    {
+      "rank": 2,
+      "place": "Chemnitz \u201cStadt Chemnitz\u201d",
+      "match": "inside alert area",
+      "population": 247220
+    },
+    {
+      "rank": 3,
+      "place": "Li\u00e8ge",
+      "match": "inside alert area",
+      "population": 195278
+    },
+    {
+      "rank": 4,
+      "place": "Kushiro \u201cKushiro Region\u201d",
+      "match": "inside alert area",
+      "population": 167875
+    },
+    {
+      "rank": 5,
+      "place": "Calama",
+      "match": "inside alert area",
+      "population": 166334
+    },
+    {
+      "rank": 6,
+      "place": "Lanzarote",
+      "match": "inside alert area",
+      "population": 150000
+    },
+    {
+      "rank": 7,
+      "place": "Kitami \u201cKitami Region\u201d",
+      "match": "inside alert area",
+      "population": 119135
+    },
+    {
+      "rank": 8,
+      "place": "Fuerteventura",
+      "match": "inside alert area",
+      "population": 113000
+    },
+    {
+      "rank": 9,
+      "place": "Namur",
+      "match": "inside alert area",
+      "population": 110939
+    },
+    {
+      "rank": 10,
+      "place": "Merced",
+      "match": "inside alert area",
+      "population": 82436
+    }
+  ],
+  "countries": [
+    {
+      "name": "Australia",
+      "href": "/weather/au/",
+      "alerts": 75
+    },
+    {
+      "name": "Japan",
+      "href": "/weather/jp/",
+      "alerts": 64
+    },
+    {
+      "name": "United States",
+      "href": "/weather/us/",
+      "alerts": 38
+    },
+    {
+      "name": "China",
+      "href": "/weather/cn/",
+      "alerts": 36
+    },
+    {
+      "name": "Spain",
+      "href": "/weather/es/",
+      "alerts": 35
+    },
+    {
+      "name": "Poland",
+      "href": "/weather/pl/",
+      "alerts": 35
+    },
+    {
+      "name": "Germany",
+      "href": "/weather/de/",
+      "alerts": 29
+    },
+    {
+      "name": "Croatia",
+      "href": "/weather/hr/",
+      "alerts": 22
+    },
+    {
+      "name": "Kazakhstan",
+      "href": "/weather/kz/",
+      "alerts": 18
+    },
+    {
+      "name": "Sweden",
+      "href": "/weather/se/",
+      "alerts": 17
+    },
+    {
+      "name": "Canada",
+      "href": "/weather/ca/",
+      "alerts": 16
+    },
+    {
+      "name": "Czechia",
+      "href": "/weather/cz/",
+      "alerts": 14
+    },
+    {
+      "name": "Belgium",
+      "href": "/weather/be/",
+      "alerts": 14
+    },
+    {
+      "name": "New Zealand",
+      "href": "/weather/nz/",
+      "alerts": 14
+    },
+    {
+      "name": "India",
+      "href": "/weather/in/",
+      "alerts": 10
+    },
+    {
+      "name": "Italy",
+      "href": "/weather/it/",
+      "alerts": 9
+    },
+    {
+      "name": "Norway",
+      "href": "/weather/no/",
+      "alerts": 9
+    },
+    {
+      "name": "Saudi Arabia",
+      "href": "/weather/sa/",
+      "alerts": 8
+    },
+    {
+      "name": "Denmark",
+      "href": "/weather/dk/",
+      "alerts": 8
+    },
+    {
+      "name": "Indonesia",
+      "href": "/weather/id/",
+      "alerts": 8
+    },
+    {
+      "name": "Colombia",
+      "href": "/weather/co/",
+      "alerts": 6
+    },
+    {
+      "name": "Chile",
+      "href": "/weather/cl/",
+      "alerts": 5
+    },
+    {
+      "name": "Finland",
+      "href": "/weather/fi/",
+      "alerts": 3
+    },
+    {
+      "name": "Israel",
+      "href": "/weather/il/",
+      "alerts": 3
+    },
+    {
+      "name": "Somalia",
+      "href": "/weather/so/",
+      "alerts": 3
+    },
+    {
+      "name": "Brazil",
+      "href": "/weather/br/",
+      "alerts": 2
+    },
+    {
+      "name": "France",
+      "href": "/weather/fr/",
+      "alerts": 2
+    },
+    {
+      "name": "Malaysia",
+      "href": "/weather/my/",
+      "alerts": 2
+    },
+    {
+      "name": "Jordan",
+      "href": "/weather/jo/",
+      "alerts": 1
+    },
+    {
+      "name": "Guatemala",
+      "href": "/weather/gt/",
+      "alerts": 1
+    },
+    {
+      "name": "Nigeria",
+      "href": "/weather/ng/",
+      "alerts": 1
+    },
+    {
+      "name": "Asia (region)",
+      "href": "",
+      "alerts": 3
+    },
+    {
+      "name": "Oceania (region)",
+      "href": "",
+      "alerts": 5
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How many weather alerts are active worldwide right now?",
+      "answer": "There are 517 active alerts (120 active events and 397 official warnings) in 34 countries and 229 subregions, including 2 extreme and 75 severe alerts, as of 2026-12-07 23:56 UTC."
+    },
+    {
+      "question": "Which countries have the most active weather alerts?",
+      "answer": "Australia (75 alerts); Japan (64 alerts); United States (38 alerts)."
+    },
+    {
+      "question": "Which large cities are inside alert areas right now?",
+      "answer": "Beijing (pop. 18,960,744), Melbourne (pop. 5,435,590), Jeddah (pop. 4,697,000), Surat (pop. 4,591,246), Madrid (pop. 3,255,944)."
+    },
+    {
+      "question": "What types of hazards are most common right now?",
+      "answer": "Winter/Cold (169 alerts, 32.7%), Wind (65 alerts, 12.6%), Wildfire (59 alerts, 11.4%)."
+    }
+  ]
+}
