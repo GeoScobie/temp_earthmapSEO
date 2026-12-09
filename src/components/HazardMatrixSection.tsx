@@ -302,14 +302,13 @@ export function HazardMatrixSection({
 
                   <div className="flex items-center gap-2.5 shrink-0">
                     {hazard.slug === 'flood' && (
-                      <a
-                        href="https://earthmap.live/floods/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[11px] font-medium text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap"
+                      <button
+                        type="button"
+                        onClick={() => onNavigatePath('/floods/')}
+                        className="text-[11px] font-medium text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap cursor-pointer"
                       >
                         Flood hub
-                      </a>
+                      </button>
                     )}
                     <button
                       type="button"

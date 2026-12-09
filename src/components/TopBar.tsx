@@ -1,11 +1,12 @@
 import { ArrowUpRight } from 'lucide-react';
 
 interface TopBarProps {
-  isDeepDive: boolean;
+  activeSection: 'weather' | 'weather-deep' | 'floods' | 'satellites';
   onNavigateHome: (hash?: string) => void;
+  onNavigatePath: (path: string) => void;
 }
 
-export function TopBar({ isDeepDive, onNavigateHome }: TopBarProps) {
+export function TopBar({ activeSection, onNavigateHome, onNavigatePath }: TopBarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#F4F7FA]/90 dark:bg-[#070B12]/90 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
@@ -26,9 +27,9 @@ export function TopBar({ isDeepDive, onNavigateHome }: TopBarProps) {
           <button
             type="button"
             onClick={() => onNavigateHome()}
-            aria-current={!isDeepDive ? 'page' : undefined}
+            aria-current={activeSection === 'weather' ? 'page' : undefined}
             className={`whitespace-nowrap shrink-0 py-1 transition-colors underline-offset-4 cursor-pointer ${
-              !isDeepDive
+              activeSection === 'weather'
                 ? 'text-slate-950 dark:text-white underline decoration-sky-500 decoration-2'
                 : 'hover:text-slate-950 dark:hover:text-white hover:underline decoration-sky-500/70'
             }`}
@@ -36,23 +37,31 @@ export function TopBar({ isDeepDive, onNavigateHome }: TopBarProps) {
             Global Alerts
           </button>
 
-          <a
-            href="https://earthmap.live/floods/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whitespace-nowrap shrink-0 py-1 hover:text-slate-950 dark:hover:text-white transition-colors underline-offset-4 hover:underline decoration-sky-500/70"
+          <button
+            type="button"
+            onClick={() => onNavigatePath('/floods/')}
+            aria-current={activeSection === 'floods' ? 'page' : undefined}
+            className={`whitespace-nowrap shrink-0 py-1 transition-colors underline-offset-4 cursor-pointer ${
+              activeSection === 'floods'
+                ? 'text-slate-950 dark:text-white underline decoration-sky-500 decoration-2'
+                : 'hover:text-slate-950 dark:hover:text-white hover:underline decoration-sky-500/70'
+            }`}
           >
             Floods
-          </a>
+          </button>
 
-          <a
-            href="https://earthmap.live/satellites/loops/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whitespace-nowrap shrink-0 py-1 hover:text-slate-950 dark:hover:text-white transition-colors underline-offset-4 hover:underline decoration-sky-500/70"
+          <button
+            type="button"
+            onClick={() => onNavigatePath('/satellites/loops/')}
+            aria-current={activeSection === 'satellites' ? 'page' : undefined}
+            className={`whitespace-nowrap shrink-0 py-1 transition-colors underline-offset-4 cursor-pointer ${
+              activeSection === 'satellites'
+                ? 'text-slate-950 dark:text-white underline decoration-sky-500 decoration-2'
+                : 'hover:text-slate-950 dark:hover:text-white hover:underline decoration-sky-500/70'
+            }`}
           >
             Satellites
-          </a>
+          </button>
 
           <button
             type="button"

@@ -40,6 +40,63 @@ const GEO_COORDS: Record<string, CoordEntry> = {
   guatemala: { lon: -90.2, lat: 15.8, zoom: 7 },
   nigeria: { lon: 8.7, lat: 9.1, zoom: 5 },
   'papua new guinea': { lon: 145.2, lat: -6.3, zoom: 5 },
+  'united kingdom': { lon: -2.5, lat: 54.5, zoom: 5 },
+  uk: { lon: -2.5, lat: 54.5, zoom: 5 },
+  ireland: { lon: -8.2, lat: 53.4, zoom: 6 },
+  netherlands: { lon: 5.3, lat: 52.1, zoom: 7 },
+  switzerland: { lon: 8.2, lat: 46.8, zoom: 7 },
+  austria: { lon: 14.5, lat: 47.5, zoom: 6 },
+  portugal: { lon: -8.2, lat: 39.4, zoom: 6 },
+  greece: { lon: 21.8, lat: 39.1, zoom: 6 },
+  turkey: { lon: 35.2, lat: 39.0, zoom: 5 },
+  ukraine: { lon: 31.2, lat: 48.4, zoom: 5 },
+  russia: { lon: 95.0, lat: 60.0, zoom: 3 },
+  iceland: { lon: -19.0, lat: 64.9, zoom: 6 },
+  mexico: { lon: -102.5, lat: 23.6, zoom: 5 },
+  argentina: { lon: -63.6, lat: -38.4, zoom: 4 },
+  peru: { lon: -75.0, lat: -9.2, zoom: 5 },
+  ecuador: { lon: -78.2, lat: -1.8, zoom: 6 },
+  paraguay: { lon: -58.4, lat: -23.4, zoom: 6 },
+  'south korea': { lon: 127.8, lat: 36.5, zoom: 6 },
+  philippines: { lon: 122.0, lat: 12.9, zoom: 5 },
+  vietnam: { lon: 108.3, lat: 14.1, zoom: 5 },
+  thailand: { lon: 100.9, lat: 15.9, zoom: 5 },
+  taiwan: { lon: 121.0, lat: 23.7, zoom: 7 },
+  pakistan: { lon: 69.3, lat: 30.4, zoom: 5 },
+  'south africa': { lon: 22.9, lat: -30.6, zoom: 5 },
+  'sri lanka': { lon: 80.7, lat: 7.9, zoom: 7 },
+  lebanon: { lon: 35.8, lat: 33.9, zoom: 8 },
+  suriname: { lon: -56.0, lat: 3.9, zoom: 7 },
+  afghanistan: { lon: 67.7, lat: 33.9, zoom: 5 },
+  bangladesh: { lon: 90.4, lat: 23.7, zoom: 6 },
+  nepal: { lon: 84.1, lat: 28.4, zoom: 6 },
+  myanmar: { lon: 96.0, lat: 21.9, zoom: 5 },
+  cambodia: { lon: 104.9, lat: 12.6, zoom: 6 },
+  laos: { lon: 102.5, lat: 19.9, zoom: 6 },
+  bolivia: { lon: -63.6, lat: -16.3, zoom: 5 },
+  uruguay: { lon: -55.8, lat: -32.5, zoom: 6 },
+  venezuela: { lon: -66.6, lat: 6.4, zoom: 5 },
+  kenya: { lon: 37.9, lat: -0.02, zoom: 5 },
+  ethiopia: { lon: 40.5, lat: 9.1, zoom: 5 },
+  mozambique: { lon: 35.5, lat: -18.7, zoom: 5 },
+  madagascar: { lon: 46.9, lat: -18.8, zoom: 5 },
+  'dr congo': { lon: 21.8, lat: -4.0, zoom: 4 },
+  'democratic republic of the congo': { lon: 21.8, lat: -4.0, zoom: 4 },
+  sudan: { lon: 30.2, lat: 12.9, zoom: 5 },
+  iran: { lon: 53.7, lat: 32.4, zoom: 5 },
+  iraq: { lon: 43.7, lat: 33.2, zoom: 5 },
+  egypt: { lon: 30.8, lat: 26.8, zoom: 5 },
+  morocco: { lon: -7.1, lat: 31.8, zoom: 5 },
+  algeria: { lon: 1.7, lat: 28.0, zoom: 4 },
+  romania: { lon: 25.0, lat: 45.9, zoom: 6 },
+  hungary: { lon: 19.5, lat: 47.2, zoom: 6 },
+  slovakia: { lon: 19.7, lat: 48.7, zoom: 7 },
+  serbia: { lon: 21.0, lat: 44.0, zoom: 6 },
+  bulgaria: { lon: 25.5, lat: 42.7, zoom: 6 },
+  slovenia: { lon: 15.0, lat: 46.2, zoom: 7 },
+  estonia: { lon: 25.0, lat: 58.6, zoom: 7 },
+  latvia: { lon: 24.6, lat: 56.9, zoom: 7 },
+  lithuania: { lon: 23.9, lat: 55.2, zoom: 7 },
   'asia (region)': { lon: 100.0, lat: 28.0, zoom: 3 },
   asia: { lon: 100.0, lat: 28.0, zoom: 3 },
   'oceania (region)': { lon: 148.0, lat: -22.0, zoom: 3 },
@@ -109,6 +166,14 @@ export function lookupCoords(name: string, fallbackCountry?: string): CoordEntry
   return null;
 }
 
+export function getCountryOverviewZoom(baseZoom: number): number {
+  if (baseZoom >= 7) return 4.5;
+  if (baseZoom >= 6) return 4;
+  if (baseZoom >= 5) return 3.5;
+  if (baseZoom >= 4) return 2.8;
+  return 2.2;
+}
+
 export const WORLD_FOCUS: MapFocusTarget = {
   id: 'world',
   label: 'Global View',
@@ -126,7 +191,7 @@ export const QUICK_REGIONS: MapFocusTarget[] = [
     mode: 'center',
     lon: 133.8,
     lat: -25.3,
-    zoom: 4,
+    zoom: 2.8,
     href: '/weather/au/',
   },
   {
@@ -136,7 +201,7 @@ export const QUICK_REGIONS: MapFocusTarget[] = [
     mode: 'center',
     lon: 138.2,
     lat: 36.8,
-    zoom: 5,
+    zoom: 3.5,
     href: '/weather/jp/',
   },
   {
@@ -146,7 +211,7 @@ export const QUICK_REGIONS: MapFocusTarget[] = [
     mode: 'center',
     lon: -98.5,
     lat: 39.5,
-    zoom: 4,
+    zoom: 2.8,
     href: '/weather/us/',
   },
   {
@@ -156,7 +221,7 @@ export const QUICK_REGIONS: MapFocusTarget[] = [
     mode: 'center',
     lon: 12.5,
     lat: 50.5,
-    zoom: 5,
+    zoom: 3.8,
     href: '/weather/de/',
   },
   {
@@ -166,7 +231,7 @@ export const QUICK_REGIONS: MapFocusTarget[] = [
     mode: 'center',
     lon: 112.0,
     lat: 35.0,
-    zoom: 4,
+    zoom: 2.8,
     href: '/weather/cn/',
   },
   {
@@ -176,7 +241,7 @@ export const QUICK_REGIONS: MapFocusTarget[] = [
     mode: 'center',
     lon: 44.0,
     lat: 24.5,
-    zoom: 5,
+    zoom: 3.5,
     href: '/weather/sa/',
   },
 ];

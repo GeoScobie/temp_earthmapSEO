@@ -24,27 +24,27 @@ interface CountriesAndFaqSectionProps {
 const EARTHMAP_HUBS = [
   {
     title: 'Global Flood Tracker',
-    href: 'https://earthmap.live/floods/',
+    href: '/floods/',
     icon: Waves,
     iconStyle: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
     description:
       'Active river basin alerts, flood risk zones, and regional flood bulletins across countries and subregions worldwide.',
     links: [
-      { label: 'All Floods', href: 'https://earthmap.live/floods/' },
-      { label: 'Brazil', href: 'https://earthmap.live/floods/brazil/' },
-      { label: 'Canada', href: 'https://earthmap.live/floods/canada/' },
-      { label: 'Indonesia', href: 'https://earthmap.live/floods/indonesia/' },
+      { label: 'All Floods', href: '/floods/' },
+      { label: 'Brazil', href: '/floods/brazil/' },
+      { label: 'Canada', href: '/floods/canada/' },
+      { label: 'Indonesia', href: '/floods/indonesia/' },
     ],
   },
   {
     title: 'Geostationary Satellite Loops',
-    href: 'https://earthmap.live/satellites/loops/',
+    href: '/satellites/loops/',
     icon: Orbit,
     iconStyle: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
     description:
       'Continuous multi-hour orbital satellite animations tracking tropical systems, frontal clouds, and active storms in motion.',
     links: [
-      { label: 'Satellite Loops', href: 'https://earthmap.live/satellites/loops/' },
+      { label: 'Satellite Loops', href: '/satellites/loops/' },
       { label: 'Live Loop Player', href: 'https://earthmap.live/satellite-loop/' },
       { label: 'Full Earth Map', href: 'https://earthmap.live/' },
     ],
@@ -58,11 +58,15 @@ const EARTHMAP_HUBS = [
       'Browse dedicated live satellite views, local weather warnings, and subregion coverage for every country on Earth.',
     links: [
       { label: 'All Countries', href: 'https://earthmap.live/countries/' },
-      { label: 'Severe Alerts', href: 'https://earthmap.live/weather/alerts/severity/severe/' },
-      { label: 'Wildfires', href: 'https://earthmap.live/weather/alerts/wildfire/' },
+      { label: 'Severe Alerts', href: '/weather/alerts/severity/severe/' },
+      { label: 'Wildfires', href: '/weather/alerts/wildfire/' },
     ],
   },
 ];
+
+function isInternalAppHref(href: string): boolean {
+  return href.startsWith('/floods/') || href.startsWith('/weather/') || href.startsWith('/satellites/');
+}
 
 export function CountriesAndFaqSection({
   countries,
@@ -263,25 +267,46 @@ export function CountriesAndFaqSection({
                         <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                       </div>
                       <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-                        <a
-                          href={hub.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
-                        >
-                          {hub.title}
-                        </a>
+                        {isInternalAppHref(hub.href) ? (
+                          <button
+                            type="button"
+                            onClick={() => onNavigatePath(hub.href)}
+                            className="text-left hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer"
+                          >
+                            {hub.title}
+                          </button>
+                        ) : (
+                          <a
+                            href={hub.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+                          >
+                            {hub.title}
+                          </a>
+                        )}
                       </h3>
                     </div>
-                    <a
-                      href={hub.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open ${hub.title}`}
-                      className="text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors shrink-0"
-                    >
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                    {isInternalAppHref(hub.href) ? (
+                      <button
+                        type="button"
+                        onClick={() => onNavigatePath(hub.href)}
+                        aria-label={`Open ${hub.title}`}
+                        className="text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors shrink-0 cursor-pointer"
+                      >
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    ) : (
+                      <a
+                        href={hub.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${hub.title}`}
+                        className="text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors shrink-0"
+                      >
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                   <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                     {hub.description}
@@ -291,14 +316,24 @@ export function CountriesAndFaqSection({
                 <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
                   {hub.links.map((link, idx) => (
                     <span key={link.href} className="inline-flex items-center gap-2.5">
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap"
-                      >
-                        {link.label}
-                      </a>
+                      {isInternalAppHref(link.href) ? (
+                        <button
+                          type="button"
+                          onClick={() => onNavigatePath(link.href)}
+                          className="font-medium text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap cursor-pointer"
+                        >
+                          {link.label}
+                        </button>
+                      ) : (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap"
+                        >
+                          {link.label}
+                        </a>
+                      )}
                       {idx < hub.links.length - 1 && (
                         <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
                           ·
@@ -397,22 +432,20 @@ export function CountriesAndFaqSection({
               >
                 Global Alerts
               </a>
-              <a
-                href="https://earthmap.live/floods/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-slate-950 dark:hover:text-white transition-colors"
+              <button
+                type="button"
+                onClick={() => onNavigatePath('/floods/')}
+                className="hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer"
               >
                 Floods
-              </a>
-              <a
-                href="https://earthmap.live/satellites/loops/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-slate-950 dark:hover:text-white transition-colors"
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigatePath('/satellites/loops/')}
+                className="hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer"
               >
                 Satellite Loops
-              </a>
+              </button>
               <a
                 href="https://earthmap.live/countries/"
                 target="_blank"

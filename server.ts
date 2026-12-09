@@ -811,6 +811,548 @@ async function fetchDeepDivePage(requestedPath: string, forceRefresh: boolean): 
   return entry;
 }
 
+const FLOODS_PATH_RE = /^\/floods\/(?:[a-z0-9/_-]+\/?)?$/i;
+const floodsCache = new Map<string, DeepDiveCacheEntry>();
+
+function parseSevBarSegments(html: string): { barLabel: string; segments: Array<{ kind: string; weight: number }> } {
+  const barM = html.match(/<div[^>]*class="sev-bar"[^>]*aria-label="([^"]*)"[^>]*>([\s\S]*?)<\/div>/i);
+  if (!barM) return { barLabel: '', segments: [] };
+  const barLabel = decodeHtml(barM[1]);
+  const segments: Array<{ kind: string; weight: number }> = [];
+  const spanRe = /<span[^>]*class="sev-(red|orange|yellow|forecast)"[^>]*style="[^"]*flex\s*:\s*([\d.]+)[^"]*"[^>]*>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = spanRe.exec(barM[2])) !== null) {
+    segments.push({ kind: m[1], weight: parseFloat(m[2]) || 1 });
+  }
+  return { barLabel, segments };
+}
+
+function parseTierFromHtml(html: string): 'High' | 'Elevated' | 'Likely' | 'Ended' {
+  if (html.includes('em-flood-chip--highly') || html.includes('tier-3')) return 'High';
+  if (html.includes('em-flood-chip--elevated') || html.includes('tier-2')) return 'Elevated';
+  if (html.includes('em-flood-chip--ended')) return 'Ended';
+  return 'Likely';
+}
+
+function parseFloodsHtml(html: string, cleanPath: string): Record<string, unknown> | null {
+  const h1M = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  if (!h1M) return null;
+
+  const title = stripTags(h1M[1]);
+  const ledeM = html.match(/<p[^>]*class="lede"[^>]*>([\s\S]*?)<\/p>/i);
+  const locLineM = html.match(/<p[^>]*class="loc-line"[^>]*>([\s\S]*?)<\/p>/i);
+  const timeM = html.match(/<time[^>]*datetime="([^"]+)"[^>]*>([^<]+)<\/time>/i);
+  const iframeM = html.match(/<iframe[^>]*src="([^"]+)"/i);
+
+  // Breadcrumbs
+  const crumbs: Array<{ label: string; href?: string }> = [];
+  const crumbsM = html.match(/<nav[^>]*class="crumbs"[^>]*>([\s\S]*?)<\/nav>/i);
+  if (crumbsM) {
+    const tokenRegex = /<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>|<span[^>]*>([\s\S]*?)<\/span>/gi;
+    let tm: RegExpExecArray | null;
+    while ((tm = tokenRegex.exec(crumbsM[1])) !== null) {
+      if (tm[1]) {
+        const href = tm[1].replace(/^https?:\/\/(?:staging\.)?earthmap\.live/i, '');
+        crumbs.push({ label: stripTags(tm[2]), href });
+      } else if (tm[3]) {
+        crumbs.push({ label: stripTags(tm[3]) });
+      }
+    }
+  }
+
+  // Header status chips (on event pages)
+  const headerM = html.match(/<header[^>]*>([\s\S]*?)<\/header>/i)?.[1] || '';
+  const statusChips = [...headerM.matchAll(/<span[^>]*class="em-flood-chip[^"]*"[^>]*>([\s\S]*?)<\/span>/gi)]
+    .map((m) => stripTags(m[1]))
+    .filter(Boolean);
+
+  // Header stats
+  const stats: Array<{ hot: boolean; value: string; num: number; label: string }> = [];
+  const statRegex = /<li[^>]*class="stat([^"]*)"[^>]*><b>([^<]+)<\/b><span>([^<]+)<\/span><\/li>/gi;
+  let statM: RegExpExecArray | null;
+  while ((statM = statRegex.exec(html)) !== null) {
+    const val = stripTags(statM[2]);
+    stats.push({
+      hot: statM[1].includes('hot') || statM[3].toLowerCase().includes('very likely'),
+      value: val,
+      num: parseNum(val),
+      label: stripTags(statM[3]),
+    });
+  }
+
+  // Infer page type & country name
+  const parts = cleanPath.replace(/^\/|\/$/g, '').split('/');
+  let pageType: 'hub' | 'country' | 'region' | 'event' = 'hub';
+  if (parts.length === 1) pageType = 'hub';
+  else if (parts.length === 2) pageType = 'country';
+  else if (locLineM || html.includes('class="event-ident"')) pageType = 'event';
+  else pageType = 'region';
+
+  let countryName: string | undefined;
+  const headerFlagTitle = headerM.match(/<img[^>]*class="flag"[^>]*title="([^"]+)"/i)?.[1];
+  if (headerFlagTitle) {
+    countryName = decodeHtml(headerFlagTitle);
+  } else if (pageType === 'country') {
+    const m = title.match(/in\s+([^,]+)/i);
+    countryName = m ? m[1].trim() : parts[1].replace(/-/g, ' ');
+  } else if (crumbs.length >= 2) {
+    const m = crumbs[1].label.match(/in\s+(.+)$/i);
+    countryName = m ? m[1].trim() : crumbs[1].label;
+  }
+
+  // 1. Countries ranked by flood severity (#countries on hub)
+  const countriesHtml = extractSection(html, 'countries');
+  const countries: Array<Record<string, unknown>> = [];
+  const ccRe = /<li[^>]*class="cc([^"]*)"[^>]*>([\s\S]*?)<\/li>/gi;
+  let ccM: RegExpExecArray | null;
+  while ((ccM = ccRe.exec(countriesHtml)) !== null) {
+    const cls = ccM[1];
+    const body = ccM[2];
+    const rankM = body.match(/<span[^>]*class="cc-rank"[^>]*>([\s\S]*?)<\/span>/i);
+    const flagTitleM = body.match(/<img[^>]*class="flag"[^>]*title="([^"]+)"/i);
+    const linkM = body.match(/<h3[^>]*class="cc-name"[^>]*>[\s\S]*?<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+    const statsM = body.match(/<p[^>]*class="cc-stats"[^>]*>([\s\S]*?)<\/p>/i);
+    const { barLabel, segments } = parseSevBarSegments(body);
+
+    const subLinksLabel = body.match(/<div[^>]*class="cc-cities"[^>]*>[\s\S]*?<span[^>]*class="lbl"[^>]*>([\s\S]*?)<\/span>/i)?.[1];
+    const subLinks = [...body.matchAll(/<a[^>]*class="city-pill"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(
+      (m) => ({ href: m[1], label: stripTags(m[2]) })
+    );
+
+    if (linkM) {
+      const cTitle = stripTags(linkM[2]);
+      const inferredCountry = flagTitleM
+        ? decodeHtml(flagTitleM[1])
+        : cTitle.replace(/^Flood forecasts in\s+/i, '').trim();
+      countries.push({
+        rank: rankM ? parseNum(stripTags(rankM[1])) : countries.length + 1,
+        title: cTitle,
+        country: inferredCountry,
+        href: linkM[1],
+        tier: parseTierFromHtml(cls + ' ' + body),
+        statsText: statsM ? stripTags(statsM[1]) : '',
+        barLabel,
+        segments,
+        subLinksLabel: subLinksLabel ? stripTags(subLinksLabel) : undefined,
+        subLinks,
+      });
+    }
+  }
+
+  // 2. States & regions (#states on country pages)
+  const statesHtml = extractSection(html, 'states');
+  const states: Array<Record<string, unknown>> = [];
+  const scRe = /<li[^>]*class="sc([^"]*)"[^>]*>([\s\S]*?)<\/li>/gi;
+  let scM: RegExpExecArray | null;
+  while ((scM = scRe.exec(statesHtml)) !== null) {
+    const cls = scM[1];
+    const body = scM[2];
+    const linkM = body.match(/<h3[^>]*class="sc-name"[^>]*>[\s\S]*?<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+    const metaM = body.match(/<p[^>]*class="sc-meta"[^>]*>([\s\S]*?)<\/p>/i);
+    const { barLabel, segments } = parseSevBarSegments(body);
+    if (linkM) {
+      const tier = parseTierFromHtml(cls + ' ' + body);
+      states.push({
+        name: stripTags(linkM[2]),
+        href: linkM[1],
+        tier: tier === 'Ended' ? 'Likely' : tier,
+        meta: metaM ? stripTags(metaM[1]) : '',
+        barLabel,
+        segments,
+      });
+    }
+  }
+
+  // 3. Forecast areas ranked (#events on country/state pages)
+  const eventsHtml = extractSection(html, 'events');
+  const events: Array<Record<string, unknown>> = [];
+  const evRe = /<li[^>]*class="ev-row([^"]*)"[^>]*>([\s\S]*?)<\/li>/gi;
+  let evM: RegExpExecArray | null;
+  while ((evM = evRe.exec(eventsHtml)) !== null) {
+    const cls = evM[1];
+    const body = evM[2];
+    const rankM = body.match(/<span[^>]*class="ev-rank"[^>]*>([\s\S]*?)<\/span>/i);
+    const linkM = body.match(/<div[^>]*class="ev-title"[^>]*>[\s\S]*?<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+    const metaM = body.match(/<p[^>]*class="ev-meta"[^>]*>([\s\S]*?)<\/p>/i);
+    const chips = [...body.matchAll(/<span[^>]*class="em-flood-chip[^"]*"[^>]*>([\s\S]*?)<\/span>/gi)].map((m) =>
+      stripTags(m[1])
+    );
+    if (linkM) {
+      events.push({
+        rank: rankM ? parseNum(stripTags(rankM[1])) : events.length + 1,
+        title: stripTags(linkM[2]),
+        href: linkM[1],
+        chips,
+        tier: parseTierFromHtml(cls + ' ' + body),
+        meta: metaM ? stripTags(metaM[1]) : '',
+      });
+    }
+  }
+
+  // 4. Cities most at risk (#cities)
+  const citiesHtml = extractSection(html, 'cities');
+  const citiesTitle = citiesHtml.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i)?.[1];
+  const cities: Array<Record<string, unknown>> = [];
+  const cityRe = /<li[^>]*class="city-row"[^>]*>([\s\S]*?)<\/li>/gi;
+  let ctM: RegExpExecArray | null;
+  while ((ctM = cityRe.exec(citiesHtml)) !== null) {
+    const body = ctM[1];
+    const rankM = body.match(/<span[^>]*class="c-rank"[^>]*>([\s\S]*?)<\/span>/i);
+    const flagTitle = body.match(/<img[^>]*class="flag"[^>]*title="([^"]+)"/i)?.[1];
+    const nameLinkM = body.match(/<span[^>]*class="c-name"[^>]*>[\s\S]*?<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+    const regionM = body.match(/<span[^>]*class="c-region"[^>]*>([\s\S]*?)<\/span>/i);
+    const popNumM = body.match(/<span[^>]*class="pop-num"[^>]*>([\s\S]*?)<\/span>/i);
+    const popWidthM = body.match(/<span[^>]*class="pop-track"[^>]*><i[^>]*style="[^"]*width\s*:\s*([\d.]+)%/i);
+    const chipM = body.match(/<span[^>]*class="em-flood-chip([^"]*)"[^>]*>([\s\S]*?)<\/span>/i);
+
+    let tierKind: 'high' | 'elevated' | 'likely' = 'likely';
+    if (chipM?.[1].includes('highly') || body.includes('flood-icon--highly')) tierKind = 'high';
+    else if (chipM?.[1].includes('elevated')) tierKind = 'elevated';
+
+    if (nameLinkM) {
+      cities.push({
+        rank: rankM ? parseNum(stripTags(rankM[1])) : cities.length + 1,
+        name: stripTags(nameLinkM[2]),
+        href: nameLinkM[1],
+        region: regionM ? stripTags(regionM[1]) : '',
+        country: flagTitle ? decodeHtml(flagTitle) : countryName || '',
+        populationLabel: popNumM ? stripTags(popNumM[1]) : '',
+        populationPct: popWidthM ? parseFloat(popWidthM[1]) : 40,
+        tierLabel: chipM ? stripTags(chipM[2]) : tierKind === 'high' ? 'Very likely' : 'Likely',
+        tierKind,
+      });
+    }
+  }
+
+  // 5. Towns and cities with official warnings (#warnings)
+  const warningsHtml = extractSection(html, 'warnings');
+  const warningGroups: Array<Record<string, unknown>> = [];
+  const warnCountryBlocks = warningsHtml.split(/<div[^>]*class="warn-country"[^>]*>/i).slice(1);
+  for (const block of warnCountryBlocks) {
+    const h3M = block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i);
+    const flagTitle = h3M?.[1].match(/title="([^"]+)"/i)?.[1];
+    const countM = h3M?.[1].match(/<span[^>]*class="count"[^>]*>([\s\S]*?)<\/span>/i);
+    const cName = flagTitle
+      ? decodeHtml(flagTitle)
+      : stripTags((h3M?.[1] || '').replace(/<span[^>]*class="count"[^>]*>[\s\S]*?<\/span>/i, ''));
+
+    const alerts: Array<Record<string, unknown>> = [];
+    const wgRe = /<li[^>]*class="warn-group([^"]*)"[^>]*>([\s\S]*?)<\/li>/gi;
+    let wgM: RegExpExecArray | null;
+    while ((wgM = wgRe.exec(block)) !== null) {
+      const cls = wgM[1];
+      const wBody = wgM[2];
+      const level = cls.includes('lvl-red') ? 'red' : cls.includes('lvl-yellow') ? 'yellow' : 'orange';
+      const headM = wBody.match(/<div[^>]*class="wg-head"[^>]*>([\s\S]*?)<\/div>/i)?.[1] || '';
+      const aM = headM.match(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+      const issuerM = headM.match(/<span[^>]*class="wg-issuer"[^>]*>([\s\S]*?)<\/span>/i);
+      const rawTitle = stripTags((aM ? aM[2] : headM).replace(/<span[^>]*class="visually-hidden"[^>]*>[\s\S]*?<\/span>/gi, ''));
+      const cleanTitle = rawTitle.replace(/^⚠\s*/, '').trim();
+
+      const places = [...wBody.matchAll(/<a[^>]*class="place-chip"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(
+        (pm) => {
+          const popM = pm[2].match(/<span[^>]*class="pop-num"[^>]*>([\s\S]*?)<\/span>/i);
+          const pName = stripTags(pm[2].replace(/<span[^>]*class="pop-meter"[\s\S]*$/i, ''));
+          return {
+            href: pm[1],
+            name: pName,
+            popLabel: popM ? stripTags(popM[1]) : undefined,
+          };
+        }
+      );
+
+      alerts.push({
+        level,
+        title: cleanTitle,
+        href: aM ? aM[1] : undefined,
+        issuer: issuerM ? stripTags(issuerM[1]) : '',
+        places,
+      });
+    }
+
+    if (cName && alerts.length > 0) {
+      warningGroups.push({
+        country: cName,
+        placesCountLabel: countM ? stripTags(countM[1]) : '',
+        alerts,
+      });
+    }
+  }
+
+  // 6. Places summary on event pages (#places)
+  const placesHtml = extractSection(html, 'places');
+  const placesSummaryM = placesHtml.match(/<p[^>]*class="places-summary"[^>]*>([\s\S]*?)<\/p>/i);
+  const piPopM = placesHtml.match(/<span[^>]*class="pi-n"[^>]*>([\s\S]*?)<\/span>/i);
+  const piHiddenM = placesHtml.match(/<p[^>]*class="visually-hidden"[^>]*>([\s\S]*?)<\/p>/i);
+
+  // 7. Recently ended (#ended) & Nearby (#nearby)
+  const parseNearby = (secHtml: string) => {
+    const out: Array<{ label: string; href: string; status: string }> = [];
+    const liRe = /<li[^>]*class="nearby-item"[^>]*>([\s\S]*?)<\/li>/gi;
+    let m: RegExpExecArray | null;
+    while ((m = liRe.exec(secHtml)) !== null) {
+      const aM = m[1].match(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+      const chipM = m[1].match(/<span[^>]*class="em-flood-chip[^"]*"[^>]*>([\s\S]*?)<\/span>/i);
+      if (aM) {
+        out.push({
+          href: aM[1],
+          label: stripTags(aM[2]),
+          status: chipM ? stripTags(chipM[1]) : 'Active',
+        });
+      }
+    }
+    return out;
+  };
+  const ended = parseNearby(extractSection(html, 'ended'));
+  const nearby = parseNearby(extractSection(html, 'nearby'));
+
+  // 8. Other countries (#more)
+  const moreHtml = extractSection(html, 'more');
+  const otherCountries: Array<{ label: string; country: string; href: string }> = [];
+  const moreRe = /<li[^>]*><a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a><\/li>/gi;
+  let moM: RegExpExecArray | null;
+  while ((moM = moreRe.exec(moreHtml)) !== null) {
+    const flagTitle = moM[2].match(/title="([^"]+)"/i)?.[1];
+    const lbl = stripTags(moM[2]);
+    otherCountries.push({
+      href: moM[1],
+      label: lbl,
+      country: flagTitle ? decodeHtml(flagTitle) : lbl.replace(/^Flood forecasts in\s+/i, '').trim(),
+    });
+  }
+
+  // 9. How we rank floods (#severity)
+  const sevHtml = extractSection(html, 'severity');
+  const tierIntroM = sevHtml.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+  const tierDefs: Array<{ tier: string; description: string }> = [];
+  const tdRe = /<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/gi;
+  let tdM: RegExpExecArray | null;
+  while ((tdM = tdRe.exec(sevHtml)) !== null) {
+    tierDefs.push({ tier: stripTags(tdM[1]), description: stripTags(tdM[2]) });
+  }
+
+  return {
+    path: cleanPath,
+    pageType,
+    title,
+    countryName,
+    locationLine: locLineM ? stripTags(locLineM[1]) : undefined,
+    statusChips,
+    lede: ledeM ? stripTags(ledeM[1]) : '',
+    feedLabel: timeM ? stripTags(timeM[2]) : 'Live UTC',
+    crumbs,
+    stats,
+    mapIframeSrc: iframeM
+      ? decodeHtml(iframeM[1])
+      : 'https://earthmap.live/?embed=1&fit=world&layers=floods&minZoom=2&maxZoom=7&loop=1&hours=6',
+    countries,
+    states,
+    events,
+    citiesTitle: citiesTitle ? stripTags(citiesTitle) : undefined,
+    cities,
+    warningGroups,
+    placesSummary: placesSummaryM ? stripTags(placesSummaryM[1]) : undefined,
+    placesInfographicPop: piPopM ? stripTags(piPopM[1]) : undefined,
+    placesInfographicTowns: piHiddenM ? stripTags(piHiddenM[1]) : undefined,
+    ended,
+    nearby,
+    otherCountries,
+    tierIntro: tierIntroM ? stripTags(tierIntroM[1]) : undefined,
+    tierDefs,
+  };
+}
+
+async function fetchFloodsPage(requestedPath: string, forceRefresh: boolean): Promise<DeepDiveCacheEntry> {
+  const normalized = requestedPath.endsWith('/') ? requestedPath : `${requestedPath}/`;
+  const now = Date.now();
+  const cached = floodsCache.get(normalized);
+  if (!forceRefresh && cached && cached.expiresAt > now) {
+    return cached;
+  }
+
+  const upstreamUrl = `https://earthmap.live${normalized}`;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  const resp = await fetch(upstreamUrl, {
+    signal: controller.signal,
+    headers: {
+      'User-Agent': 'EarthMapLive-WebPortal/1.0',
+      Accept: 'text/html',
+    },
+  });
+  clearTimeout(timeout);
+
+  if (!resp.ok) {
+    throw new Error(`Upstream returned HTTP ${resp.status}`);
+  }
+
+  const html = await resp.text();
+  const parsed = parseFloodsHtml(html, normalized);
+  if (!parsed) {
+    throw new Error('Could not parse EarthMap floods page');
+  }
+
+  const entry: DeepDiveCacheEntry = {
+    data: parsed,
+    fetchedAt: new Date().toISOString(),
+    expiresAt: now + CACHE_TTL_MS,
+  };
+  floodsCache.set(normalized, entry);
+  return entry;
+}
+
+const SATELLITE_SPECS: Record<
+  'goes-west' | 'goes-east' | 'meteosat' | 'gk2a',
+  {
+    name: string;
+    spacecraft: string;
+    operator: string;
+    longitudeLabel: string;
+    longitudeDeg: number;
+    centerLon: number;
+    centerLat: number;
+    zoom: number;
+    imageryMode: string;
+    regions: string[];
+  }
+> = {
+  'goes-west': {
+    name: 'GOES-West',
+    spacecraft: 'GOES-18',
+    operator: 'NOAA',
+    longitudeLabel: '137.2° W',
+    longitudeDeg: -137.2,
+    centerLon: -137.2,
+    centerLat: 15,
+    zoom: 2.3,
+    imageryMode: 'GeoColor daylight · IR night',
+    regions: ['Eastern Pacific', 'Hawaii', 'Alaska', 'US West Coast'],
+  },
+  'goes-east': {
+    name: 'GOES-East',
+    spacecraft: 'GOES-19',
+    operator: 'NOAA',
+    longitudeLabel: '75.2° W',
+    longitudeDeg: -75.2,
+    centerLon: -75.2,
+    centerLat: 10,
+    zoom: 2.3,
+    imageryMode: 'GeoColor daylight · IR night',
+    regions: ['The Americas', 'Caribbean', 'Atlantic Basin', 'South America'],
+  },
+  meteosat: {
+    name: 'Meteosat',
+    spacecraft: 'Meteosat-12 / MTG',
+    operator: 'EUMETSAT',
+    longitudeLabel: '0.0° Prime',
+    longitudeDeg: 0,
+    centerLon: 10,
+    centerLat: 20,
+    zoom: 2.3,
+    imageryMode: 'True-color / Multispectral IR',
+    regions: ['Europe', 'Africa', 'Mediterranean', 'Middle East'],
+  },
+  gk2a: {
+    name: 'GK2A',
+    spacecraft: 'GEO-KOMPSAT-2A',
+    operator: 'KMA',
+    longitudeLabel: '128.2° E',
+    longitudeDeg: 128.2,
+    centerLon: 128.2,
+    centerLat: 16,
+    zoom: 2.3,
+    imageryMode: 'AMI Full-Disk RGB / IR',
+    regions: ['Korea', 'Japan', 'Eastern China', 'Western Pacific & Australia limb'],
+  },
+};
+
+let satellitesCache: DeepDiveCacheEntry | null = null;
+
+function parseSatellitesHtml(html: string): Record<string, unknown> {
+  const title = stripTags(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || 'Satellites on EarthMap');
+  const lede = stripTags(
+    html.match(/<p[^>]*class="loop-lead"[^>]*>([\s\S]*?)<\/p>/i)?.[1] ||
+      'Four geostationary disks. A new scene arrives about every 10 minutes, and the map keeps roughly the last four hours.'
+  );
+
+  const catalogM = html.match(/<ul[^>]*class="sat-catalog"[^>]*>([\s\S]*?)<\/ul>/i)?.[1] || '';
+  const satellites: Array<Record<string, unknown>> = [];
+  const liRe = /<li[^>]*>([\s\S]*?)<\/li>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = liRe.exec(catalogM)) !== null) {
+    const body = m[1];
+    const name = stripTags(body.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i)?.[1] || '');
+    const timeM = body.match(
+      /<time[^>]*data-sat="([^"]+)"[^>]*datetime="([^"]+)"[^>]*>([\s\S]*?)<\/time>/i
+    );
+    const satKey = (timeM?.[1]?.toLowerCase() ||
+      name.toLowerCase().replace(/\s+/g, '-')) as keyof typeof SATELLITE_SPECS;
+    const spec = SATELLITE_SPECS[satKey];
+    if (!spec) continue;
+
+    const ageM = body.match(/<span[^>]*class="sat-age"[^>]*>([\s\S]*?)<\/span>/i);
+    const descM = body.match(/<\/h2>\s*<p(?![^>]*class="meta")[^>]*>([\s\S]*?)<\/p>/i);
+    const metaM = body.match(/<p[^>]*class="meta"[^>]*>([\s\S]*?)<\/p>/i);
+    const cadence = stripTags(metaM?.[1] || '').split('·')[0]?.trim() || 'About every 10 minutes';
+
+    satellites.push({
+      id: satKey,
+      ...spec,
+      name: name || spec.name,
+      description: descM ? stripTags(descM[1]) : '',
+      cadenceLabel: cadence,
+      lastSceneIso: timeM ? timeM[2] : new Date().toISOString(),
+      lastSceneLabel: timeM ? stripTags(timeM[3]) : 'Live UTC',
+      ageLabel: ageM ? stripTags(ageM[1]) : 'Live',
+    });
+  }
+
+  const afterCatalog = html.split(/<\/ul>/i)[1] || '';
+  const howTitle = stripTags(afterCatalog.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i)?.[1] || 'How the loop updates');
+  const howBody = stripTags(afterCatalog.match(/<p[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '');
+
+  return {
+    path: '/satellites/loops/',
+    title,
+    lede,
+    howItUpdatesTitle: howTitle,
+    howItUpdatesBody: howBody,
+    satellites,
+  };
+}
+
+async function fetchSatellitesPage(forceRefresh: boolean): Promise<DeepDiveCacheEntry> {
+  const now = Date.now();
+  if (!forceRefresh && satellitesCache && satellitesCache.expiresAt > now) {
+    return satellitesCache;
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  const resp = await fetch('https://earthmap.live/satellites/loops/', {
+    signal: controller.signal,
+    headers: {
+      'User-Agent': 'EarthMapLive-WebPortal/1.0',
+      Accept: 'text/html',
+    },
+  });
+  clearTimeout(timeout);
+
+  if (!resp.ok) {
+    throw new Error(`Upstream returned HTTP ${resp.status}`);
+  }
+
+  const html = await resp.text();
+  const parsed = parseSatellitesHtml(html);
+
+  satellitesCache = {
+    data: parsed,
+    fetchedAt: new Date().toISOString(),
+    expiresAt: now + 2 * 60 * 1000,
+  };
+  return satellitesCache;
+}
+
 async function startServer() {
   const app = express();
   const port = 3000;
@@ -847,6 +1389,40 @@ async function startServer() {
     } catch (err) {
       console.error(`Failed to serve /api/weather-page (${rawPath}):`, err);
       res.status(502).json({ error: 'Unable to fetch live EarthMap page right now.' });
+    }
+  });
+
+  app.get('/api/floods-page', async (req, res) => {
+    const rawPath = typeof req.query.path === 'string' ? req.query.path.trim() : '/floods/';
+    const forceRefresh = req.query.refresh === '1';
+    if (!FLOODS_PATH_RE.test(rawPath) || rawPath.includes('..')) {
+      res.status(400).json({ error: 'Invalid EarthMap floods page path.' });
+      return;
+    }
+
+    try {
+      const payload = await fetchFloodsPage(rawPath, forceRefresh);
+      res.json({
+        data: payload.data,
+        fetchedAt: payload.fetchedAt,
+      });
+    } catch (err) {
+      console.error(`Failed to serve /api/floods-page (${rawPath}):`, err);
+      res.status(502).json({ error: 'Unable to fetch live EarthMap floods page right now.' });
+    }
+  });
+
+  app.get('/api/satellites-page', async (req, res) => {
+    const forceRefresh = req.query.refresh === '1';
+    try {
+      const payload = await fetchSatellitesPage(forceRefresh);
+      res.json({
+        data: payload.data,
+        fetchedAt: payload.fetchedAt,
+      });
+    } catch (err) {
+      console.error('Failed to serve /api/satellites-page:', err);
+      res.status(502).json({ error: 'Unable to fetch live EarthMap satellites catalog right now.' });
     }
   });
 

@@ -249,3 +249,141 @@ export interface DeepDiveApiResponse {
   fetchedAt: string;
 }
 
+export interface FloodSeveritySegment {
+  kind: 'red' | 'orange' | 'yellow' | 'forecast';
+  weight: number;
+}
+
+export interface FloodCountryCard {
+  rank: number;
+  title: string;
+  country: string;
+  href: string;
+  tier: 'High' | 'Elevated' | 'Likely' | 'Ended';
+  statsText: string;
+  barLabel: string;
+  segments: FloodSeveritySegment[];
+  subLinksLabel?: string;
+  subLinks: Array<{ label: string; href: string }>;
+}
+
+export interface FloodCityRow {
+  rank: number;
+  name: string;
+  href: string;
+  region: string;
+  country: string;
+  populationLabel: string;
+  populationPct: number;
+  tierLabel: string;
+  tierKind: 'high' | 'elevated' | 'likely';
+}
+
+export interface FloodWarningGroup {
+  country: string;
+  placesCountLabel: string;
+  alerts: Array<{
+    level: 'red' | 'orange' | 'yellow';
+    title: string;
+    href?: string;
+    issuer: string;
+    places: Array<{ name: string; href: string; popLabel?: string }>;
+  }>;
+}
+
+export interface FloodStateCard {
+  name: string;
+  href: string;
+  tier: 'High' | 'Elevated' | 'Likely';
+  meta: string;
+  barLabel: string;
+  segments: FloodSeveritySegment[];
+}
+
+export interface FloodEventRow {
+  rank: number;
+  title: string;
+  href: string;
+  chips: string[];
+  tier: 'High' | 'Elevated' | 'Likely' | 'Ended';
+  meta: string;
+}
+
+export interface FloodNearbyItem {
+  label: string;
+  href: string;
+  status: string;
+}
+
+export interface FloodTierDef {
+  tier: string;
+  description: string;
+}
+
+export interface FloodPageData {
+  path: string;
+  pageType: 'hub' | 'country' | 'region' | 'event';
+  title: string;
+  countryName?: string;
+  locationLine?: string;
+  statusChips: string[];
+  lede: string;
+  feedLabel: string;
+  crumbs: BreadcrumbItem[];
+  stats: StatItem[];
+  mapIframeSrc: string;
+  countries: FloodCountryCard[];
+  states: FloodStateCard[];
+  events: FloodEventRow[];
+  citiesTitle?: string;
+  cities: FloodCityRow[];
+  warningGroups: FloodWarningGroup[];
+  placesSummary?: string;
+  placesInfographicPop?: string;
+  placesInfographicTowns?: string;
+  ended: FloodNearbyItem[];
+  nearby: FloodNearbyItem[];
+  otherCountries: Array<{ label: string; country: string; href: string }>;
+  tierIntro?: string;
+  tierDefs: FloodTierDef[];
+}
+
+export interface FloodApiResponse {
+  data: FloodPageData;
+  fetchedAt: string;
+}
+
+export interface SatelliteDiskItem {
+  id: 'goes-west' | 'goes-east' | 'meteosat' | 'gk2a';
+  name: string;
+  spacecraft: string;
+  operator: string;
+  longitudeLabel: string;
+  longitudeDeg: number;
+  centerLon: number;
+  centerLat: number;
+  zoom: number;
+  imageryMode: string;
+  regions: string[];
+  description: string;
+  cadenceLabel: string;
+  lastSceneIso: string;
+  lastSceneLabel: string;
+  ageLabel: string;
+}
+
+export interface SatellitesPageData {
+  path: string;
+  title: string;
+  lede: string;
+  howItUpdatesTitle: string;
+  howItUpdatesBody: string;
+  satellites: SatelliteDiskItem[];
+}
+
+export interface SatellitesApiResponse {
+  data: SatellitesPageData;
+  fetchedAt: string;
+}
+
+

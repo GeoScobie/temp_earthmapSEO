@@ -47,7 +47,13 @@ const FLOOD_COUNTRIES = new Set([
 
 function isInternalWeatherPath(href?: string): boolean {
   if (!href) return false;
-  return href.startsWith('/weather/') && href !== '/weather/';
+  return (
+    (href.startsWith('/weather/') && href !== '/weather/') ||
+    href === '/floods' ||
+    href.startsWith('/floods/') ||
+    href === '/satellites' ||
+    href.startsWith('/satellites/')
+  );
 }
 
 export function DeepDiveView({
@@ -304,28 +310,39 @@ export function DeepDiveView({
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300">
                 {data.aboutLinks
                   .filter((l) => l.href && l.href !== '/weather/alerts/')
-                  .map((link) => (
-                    <a
-                      key={link.label}
-                      href={resolveEarthMapUrl(link.href)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-sky-300 hover:text-sky-200 hover:underline transition-colors"
-                    >
-                      <span>{link.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  ))}
+                  .map((link) =>
+                    isInternalWeatherPath(link.href) ? (
+                      <button
+                        key={link.label}
+                        type="button"
+                        onClick={() => handleLinkClick(link.href)}
+                        className="inline-flex items-center gap-1 font-medium text-sky-300 hover:text-sky-200 hover:underline transition-colors cursor-pointer"
+                      >
+                        <span>{link.label}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    ) : (
+                      <a
+                        key={link.label}
+                        href={resolveEarthMapUrl(link.href)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-sky-300 hover:text-sky-200 hover:underline transition-colors"
+                      >
+                        <span>{link.label}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )
+                  )}
                 {countryFloodSlug && (
-                  <a
-                    href={`https://earthmap.live/floods/${countryFloodSlug}/`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-sky-300 hover:text-sky-200 hover:underline transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => onNavigatePath(`/floods/${countryFloodSlug}/`)}
+                    className="inline-flex items-center gap-1 font-medium text-sky-300 hover:text-sky-200 hover:underline transition-colors cursor-pointer"
                   >
                     <span>{data.countryName} Flood Tracker</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                  </button>
                 )}
                 {data.externalCta && (
                   <a
@@ -458,15 +475,14 @@ export function DeepDiveView({
               {data.aboutIntro || 'Geostationary satellite imagery paired with active official hazard polygons.'}
             </span>
             <div className="flex items-center gap-4 shrink-0">
-              <a
-                href="https://earthmap.live/satellites/loops/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap"
+              <button
+                type="button"
+                onClick={() => onNavigatePath('/satellites/loops/')}
+                className="inline-flex items-center gap-1 font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap cursor-pointer"
               >
                 <span>Satellite loops</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+              </button>
               <a
                 href={resolveEarthMapUrl(data.path)}
                 target="_blank"
